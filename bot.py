@@ -461,8 +461,31 @@ def main():
             coleta[tarefa] = b
     print(f"Travelpayouts: {stats['chamadas']} chamadas concluídas.")
 
+    # preços do Google coletados no seu PC (radar_local.py -> data/google_local.json)
+    local_ok = False
+    arq_local = os.path.join(DATA, "google_local.json")
+    if os.path.exists(arq_local):
+        try:
+            with open(arq_local, encoding="utf-8") as f:
+                locais = json.load(f)
+            agora_utc = dt.datetime.now(dt.timezone.utc)
+            n_local = 0
+            for e in locais:
+                quando = dt.datetime.fromisoformat(e["coletado_em"])
+                if quando < agora_utc - dt.timedelta(hours=36):
+                    continue
+                if quando > agora_utc - dt.timedelta(hours=12):
+                    local_ok = True
+                for tarefa in tarefas:
+                    if tarefa[1] == e["origem"] and tarefa[2] == e["destino"]:
+                        coleta[tarefa].append(e)
+                        n_local += 1
+            print(f"Google (PC): {n_local} preços recentes incorporados.")
+        except Exception as ex:  # noqa: BLE001
+            print("  ! google_local.json:", ex)
+
     gcfg = cfg.get("google_flights") or {}
-    if gcfg.get("ativo"):
+    if gcfg.get("ativo") and not local_ok:  # se o PC está mandando, não insiste daqui
         import google_flights as gf
         rodada = hoje.toordinal() * 8 + agora.hour // 3
         ok_g = 0
