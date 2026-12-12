@@ -45,6 +45,13 @@ google_flights:
   origens: [POA]
   grupos_ignorados: [incomuns]
 
+# Busca do Google pelo seu PC (navegador invisível, radar_local.py)
+pc_google:
+  origens_longas: [POA, GRU]   # Europa, Ásia, Oceania e incomuns: pode deixar só [POA] ou só [GRU]
+  origens_curtas: [POA]        # EUA, Canadá, Caribe e Patagônia
+  alternar_origens: true       # true = cada rodada usa uma origem (mais rápido); false = as duas toda rodada
+  pausa_segundos: 6            # intervalo entre buscas (não diminua muito, o Google pode barrar)
+
 # Mensagem "estou vivo" no Telegram uma vez por semana (segunda de manhã)
 aviso_semanal: true
 
