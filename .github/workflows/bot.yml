@@ -1,0 +1,56 @@
+name: Bot de passagens
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # a cada 3 horas (horário UTC; 00:17, 03:17... = 21:17, 00:17... em Brasília)
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+    inputs:
+      teste_telegram:
+        description: "Só mandar mensagem de teste (aviso)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: bot-passagens
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Procurar passagens
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          AVISO_GITHUB: ${{ vars.AVISO_GITHUB }}
+          PAINEL_URL: ${{ vars.PAINEL_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TESTE_TELEGRAM: ${{ inputs.teste_telegram && '1' || '0' }}
+        run: python bot.py
+
+      - name: Salvar histórico e painel
+        run: |
+          git config user.name "bot-passagens"
+          git config user.email "bot-passagens@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Atualiza preços $(date -u +'%Y-%m-%d %H:%M')"
+          git push
