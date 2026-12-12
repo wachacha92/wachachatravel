@@ -8,19 +8,27 @@ Bot de passagens em promoção (POA/GRU) — roda no GitHub Actions.
 - Gera o painel em docs/ (GitHub Pages)
 
 Variáveis de ambiente (Secrets do GitHub):
-  TRAVELPAYOUTS_TOKEN, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
+  TRAVELPAYOUTS_TOKEN (obrigatório)
+Avisos (use um ou mais):
+  NTFY_TOPIC                         -> app ntfy (push no celular, sem cadastro)
+  EMAIL_USER, EMAIL_APP_PASSWORD     -> e-mail pelo Gmail (EMAIL_TO opcional)
+  AVISO_GITHUB=1                     -> cria uma "issue" no repositório (app GitHub avisa)
+  TELEGRAM_TOKEN, TELEGRAM_CHAT_ID   -> Telegram
 Opcional:
-  TESTE_TELEGRAM=1  -> só manda uma mensagem de teste e sai
+  PAINEL_URL       -> link do painel nos avisos
+  TESTE_TELEGRAM=1 -> só manda uma mensagem de teste e sai
 """
 import csv
 import datetime as dt
 import html
 import json
 import os
+import re
 import statistics
 import sys
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 import yaml
@@ -36,6 +44,11 @@ API = "https://api.travelpayouts.com"
 TP_TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN", "")
 TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
+EMAIL_USER = os.environ.get("EMAIL_USER", "")
+EMAIL_SENHA = os.environ.get("EMAIL_APP_PASSWORD", "")
+EMAIL_TO = os.environ.get("EMAIL_TO", "")
+PAINEL_URL = os.environ.get("PAINEL_URL", "")
 
 HIST_CAMPOS = ["data", "hora", "origem", "destino", "grupo", "mes", "preco",
                "ida", "volta", "dias", "cia", "escalas", "link"]
@@ -233,20 +246,83 @@ def deve_alertar(estado, chave, preco, cfg):
     return (hoje - para_data(ant["data"])).days >= cfg.get("realerta_dias", 7)
 
 
-def telegram(texto):
-    if not (TG_TOKEN and TG_CHAT):
-        print("[telegram desativado]\n" + texto)
-        return
+def _para_markdown(texto):
+    t = re.sub(r'<a href="([^"]+)">([^<]+)</a>', r'[\2](\1)', texto)
+    t = re.sub(r"</?b>", "**", t)
+    t = re.sub(r"</?i>", "_", t)
+    return html.unescape(re.sub(r"<[^>]+>", "", t))
+
+
+def _titulo(texto):
+    primeira = html.unescape(re.sub(r"<[^>]+>", "", texto.strip().splitlines()[0]))
+    return primeira[:120]
+
+
+def _telegram(texto):
     for i in range(0, len(texto), 3900):
-        parte = texto[i:i + 3900]
+        r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", json={
+            "chat_id": TG_CHAT, "text": texto[i:i + 3900], "parse_mode": "HTML",
+            "disable_web_page_preview": True}, timeout=30)
+        if not r.ok:
+            print("  ! telegram:", r.text[:300])
+
+
+def _ntfy(texto):
+    r = requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=_para_markdown(texto).encode("utf-8"),
+                      headers={"Title": _titulo(texto).encode("utf-8"), "Markdown": "yes",
+                               "Tags": "airplane", "Click": PAINEL_URL or ""}, timeout=30)
+    if not r.ok:
+        print("  ! ntfy:", r.text[:300])
+
+
+def _email(texto):
+    import smtplib
+    from email.mime.text import MIMEText
+    corpo = texto.replace("\n", "<br>")
+    if PAINEL_URL:
+        corpo += f'<br><br><a href="{PAINEL_URL}">Abrir o painel</a>'
+    msg = MIMEText(f"<div style='font-family:sans-serif;font-size:15px'>{corpo}</div>", "html", "utf-8")
+    msg["Subject"] = _titulo(texto)
+    msg["From"] = EMAIL_USER
+    msg["To"] = EMAIL_TO or EMAIL_USER
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        s.login(EMAIL_USER, EMAIL_SENHA)
+        s.send_message(msg)
+
+
+def _github_issue(texto):
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and tok):
+        return
+    corpo = _para_markdown(texto).replace("\n", "  \n")
+    if PAINEL_URL:
+        corpo += f"\n\n[Abrir o painel]({PAINEL_URL})"
+    r = requests.post(f"https://api.github.com/repos/{repo}/issues", timeout=30,
+                      headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"},
+                      json={"title": f"{_titulo(texto)} — {hoje:%d/%m}", "body": corpo, "labels": ["alerta"]})
+    if not r.ok:
+        print("  ! github issue:", r.text[:300])
+
+
+def notificar(texto):
+    """Manda o aviso por todos os canais configurados (Telegram, ntfy, e-mail, GitHub)."""
+    canais = []
+    if TG_TOKEN and TG_CHAT:
+        canais.append(("telegram", _telegram))
+    if NTFY_TOPIC:
+        canais.append(("ntfy", _ntfy))
+    if EMAIL_USER and EMAIL_SENHA:
+        canais.append(("e-mail", _email))
+    if os.environ.get("AVISO_GITHUB") == "1":
+        canais.append(("github", _github_issue))
+    if not canais:
+        print("[nenhum canal de aviso configurado]\n" + texto)
+    for nome, f in canais:
         try:
-            r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", json={
-                "chat_id": TG_CHAT, "text": parte, "parse_mode": "HTML",
-                "disable_web_page_preview": True}, timeout=30)
-            if not r.ok:
-                print("  ! telegram:", r.text[:300])
+            f(texto)
+            print(f"  aviso enviado: {nome}")
         except Exception as e:  # noqa: BLE001
-            print("  ! telegram:", e)
+            print(f"  ! {nome}:", e)
 
 
 def formatar(a):
@@ -260,6 +336,9 @@ def formatar(a):
     esc_txt = "direto" if esc == 0 else (f"{esc} escala" + ("s" if esc > 1 else "")) if esc is not None else ""
     extra = " · ".join(x for x in [a.get("cia") or "", esc_txt] if x)
     linhas.append(f"📅 {a['ida']:%d/%m} → {a['volta']:%d/%m/%Y} ({a['dias']} dias)" + (f" · {extra}" if extra else ""))
+    if a.get("fonte_dado") == "google":
+        nivel = {"low": "preço BAIXO para a rota", "typical": "preço típico", "high": "preço alto"}.get(a.get("google_nivel"), "")
+        linhas.append("🔎 via Google Flights" + (f" — Google diz: {nivel}" if nivel else ""))
     if a.get("fora_epoca"):
         linhas.append("⚠️ fora da época preferida")
     links = []
@@ -348,7 +427,7 @@ def main():
     os.makedirs(DOCS, exist_ok=True)
 
     if os.environ.get("TESTE_TELEGRAM") == "1":
-        telegram("✅ <b>Bot de passagens conectado!</b>\nSe você está lendo isto, o Telegram está funcionando.")
+        notificar("✅ <b>Bot de passagens conectado!</b>\nSe você está lendo isto, os avisos estão funcionando.")
         return
 
     if not TP_TOKEN:
@@ -360,6 +439,57 @@ def main():
     novas_linhas, candidatos, painel = [], [], []
     monitorados = set()
 
+    # ---- 1) coleta: Travelpayouts (ano + mês a mês, em paralelo) e Google Flights (POA)
+    meses_livres = [m for m in meses if not mes_bloqueado_inteiro(m, cfg)]
+    tarefas = []
+    for gid, g in cfg["grupos"].items():
+        for dest in g["destinos"]:
+            for origem in g["origens"]:
+                tarefas.append((gid, origem, dest))
+
+    def coletar(tarefa):
+        _, origem, dest = tarefa
+        b = buscar_ano(origem, dest)
+        for mes in meses_livres:
+            b += buscar_mes(origem, dest, mes)
+            time.sleep(0.15)
+        return tarefa, b
+
+    coleta = {}
+    with ThreadPoolExecutor(max_workers=cfg.get("paralelo", 4)) as ex:
+        for tarefa, b in ex.map(coletar, tarefas):
+            coleta[tarefa] = b
+    print(f"Travelpayouts: {stats['chamadas']} chamadas concluídas.")
+
+    gcfg = cfg.get("google_flights") or {}
+    if gcfg.get("ativo"):
+        import google_flights as gf
+        rodada = hoje.toordinal() * 8 + agora.hour // 3
+        ok_g = 0
+        for (gid, origem, dest) in tarefas:
+            if origem not in gcfg.get("origens", ["POA"]):
+                continue
+            g = cfg["grupos"][gid]
+            if gid in gcfg.get("grupos_ignorados", []):
+                continue
+            faixa = cfg["duracao"][g.get("duracao", "longa")]
+            epoca = (g.get("epoca_por_destino") or {}).get(dest, g.get("epoca") or [])
+            meses_g = [m for m in meses_livres if not epoca or int(m[5:]) in epoca]
+            limite = hoje + dt.timedelta(days=cfg.get("antecedencia_minima_dias", 21))
+            meses_g = [m for m in meses_g if m >= f"{limite:%Y-%m}"]
+            dias = min(faixa[1], max(faixa[0], 13 if faixa[1] > 10 else 7))
+            amostra = gf.datas_amostra(meses_g, dias, rodada)
+            if not amostra or bloqueado(amostra[0], amostra[1], cfg):
+                continue
+            t = gf.consultar(origem, dest, amostra[0], amostra[1])
+            stats["google"] = stats.get("google", 0) + 1
+            if t:
+                ok_g += 1
+                coleta[(gid, origem, dest)].append(t)
+            gf.pausa()
+        print(f"Google Flights: {ok_g} de {stats.get('google', 0)} consultas com preço.")
+
+    # ---- 2) análise de cada rota
     for gid, g in cfg["grupos"].items():
         faixa = cfg["duracao"][g.get("duracao", "longa")]
         for dest, (nome, ref) in g["destinos"].items():
@@ -367,12 +497,7 @@ def main():
             epoca = (g.get("epoca_por_destino") or {}).get(dest, g.get("epoca") or [])
             for origem in g["origens"]:
                 melhor_rota = None
-                brutos = buscar_ano(origem, dest)
-                time.sleep(0.3)
-                for mes in meses:  # busca detalhada só nos meses da época preferida
-                    if epoca and int(mes[5:]) in epoca and not mes_bloqueado_inteiro(mes, cfg):
-                        brutos += buscar_mes(origem, dest, mes)
-                        time.sleep(0.3)
+                brutos = coleta.get((gid, origem, dest), [])
                 ok = filtrar(brutos, faixa, cfg)
                 stats["bilhetes"] += len(ok)
                 melhor_por_mes = {}
@@ -384,8 +509,12 @@ def main():
                         "origem": origem, "destino": dest, "nome": nome, "mes": mes,
                         "preco": preco, "ida": ida, "volta": volta, "dias": dias,
                         "cia": t.get("airline", ""), "escalas": t.get("transfers"),
-                        "link": link_aviasales(t) or link_busca_aviasales(origem, dest, ida, volta),
-                        "google": link_google(origem, dest, ida, volta),
+                        "link": "" if t.get("fonte_dado") == "google"
+                                else (link_aviasales(t) or link_busca_aviasales(origem, dest, ida, volta)),
+                        "google": t.get("link") if t.get("fonte_dado") == "google" and t.get("link")
+                                  else link_google(origem, dest, ida, volta),
+                        "fonte_dado": t.get("fonte_dado", "aviasales"),
+                        "google_nivel": t.get("google_nivel", ""),
                     }
                     novas_linhas.append({
                         "data": hoje.isoformat(), "hora": agora.strftime("%H:%M"),
@@ -443,9 +572,9 @@ def main():
                 blocos.append(f"\n<b>━━ {html.escape(atual)} ━━</b>")
             blocos.append(formatar(a) + "\n")
         blocos.append("<i>Preços de buscas recentes — confira no site antes de comprar.</i>")
-        telegram("\n".join(blocos))
+        notificar("\n".join(blocos))
     elif cfg.get("aviso_semanal") and hoje.weekday() == 0 and agora.hour < 9:
-        telegram(f"🤖 Bot de passagens ativo. {len(painel)} rotas monitoradas, sem promoções novas agora.")
+        notificar(f"🤖 Bot de passagens ativo. {len(painel)} rotas monitoradas, sem promoções novas agora.")
 
     # limpa alertas antigos (90 dias)
     estado = {k: v for k, v in estado.items() if (hoje - para_data(v["data"])).days < 90}
@@ -455,7 +584,7 @@ def main():
     gravar_historico(novas_linhas)
     gerar_painel(cfg, painel, enviar, ler_historico())
     print(f"\nResumo: {stats['chamadas']} chamadas, {stats['erros']} erros, "
-          f"{stats['bilhetes']} bilhetes válidos, {len(candidatos)} candidatos, {len(enviar)} alertas enviados.")
+          f"{stats['bilhetes']} bilhetes válidos, {stats.get('google', 0)} consultas Google, {len(candidatos)} candidatos, {len(enviar)} alertas enviados.")
 
 
 def gerar_painel(cfg, painel, enviados, hist):
