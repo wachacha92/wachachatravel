@@ -326,8 +326,9 @@ def notificar(texto):
 
 
 def formatar(a):
-    linhas = [f"<b>{html.escape(a['nome'])}</b> — saindo de {a['origem']}",
-              f"💰 <b>{brl(a['preco'])}</b> por pessoa (ida e volta)"]
+    exec_ = a["origem"] == "GRU-EXEC"
+    linhas = [f"<b>{html.escape(a['nome'])}</b> — saindo de {'GRU · 💺 EXECUTIVA' if exec_ else a['origem']}",
+              f"💰 <b>{brl(a['preco'])}</b> por pessoa (ida e volta{', executiva' if exec_ else ''})"]
     if a.get("media"):
         linhas.append(f"📉 {a['pct']:.0%} abaixo da média de {brl(a['media'])} ({a['fonte']})")
     else:
@@ -476,6 +477,13 @@ def main():
                     continue
                 if quando > agora_utc - dt.timedelta(hours=12):
                     local_ok = True
+                if e["origem"] == "GRU-EXEC":  # executiva saindo de GRU: rota à parte
+                    for gid_e, g_e in cfg["grupos"].items():
+                        if e["destino"] in g_e["destinos"]:
+                            coleta.setdefault((gid_e, "GRU-EXEC", e["destino"]), []).append(e)
+                            n_local += 1
+                            break
+                    continue
                 for tarefa in tarefas:
                     if tarefa[1] == e["origem"] and tarefa[2] == e["destino"]:
                         coleta[tarefa].append(e)
@@ -518,7 +526,8 @@ def main():
         for dest, (nome, ref) in g["destinos"].items():
             monitorados.add(dest)
             epoca = (g.get("epoca_por_destino") or {}).get(dest, g.get("epoca") or [])
-            for origem in g["origens"]:
+            origens_rota = list(g["origens"]) + (["GRU-EXEC"] if (gid, "GRU-EXEC", dest) in coleta else [])
+            for origem in origens_rota:
                 melhor_rota = None
                 brutos = coleta.get((gid, origem, dest), [])
                 ok = filtrar(brutos, faixa, cfg)
@@ -550,6 +559,8 @@ def main():
                     media, fonte = media_rota(hist, origem, dest, mes, cfg)
                     ref_aj = float(ref) + (cfg.get("ajuste_poa", 600)
                                            if origem == "POA" and g.get("ref_origem", "GRU") == "GRU" else 0)
+                    if origem == "GRU-EXEC":
+                        ref_aj = float(ref) * cfg.get("fator_executiva", 4.5)
                     if not media:
                         media, fonte = ref_aj, "referência inicial"
                     fora =bool(epoca) and ida.month not in epoca
