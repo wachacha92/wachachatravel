@@ -74,11 +74,8 @@ grupos:
     ref_origem: GRU
     destinos:
       ZAG: ["Zagreb (Croácia)", 5800]
-      SPU: ["Split (Croácia)", 5800]
-      DBV: ["Dubrovnik (Croácia)", 5800]
       ATH: ["Atenas (Grécia)", 5200]
       WAW: ["Varsóvia (Polônia)", 5500]
-      KRK: ["Kraków (Polônia)", 5500]
       CPH: ["Copenhague (Dinamarca)", 5500]
       STO: ["Estocolmo (Suécia)", 5500]
 
@@ -91,20 +88,20 @@ grupos:
       SEL: [10, 11]
       BJS: [10, 11]
       SHA: [10, 11]
-      TYO: [10, 11]
-      OSA: [10, 11]
+      NRT: [10, 11]
+      HND: [10, 11]
+      KIX: [10, 11]
     ref_origem: GRU
     destinos:
       SEL: ["Seul (Coreia do Sul)", 7000]
       AKL: ["Auckland (Nova Zelândia)", 8500]
-      CHC: ["Christchurch (Nova Zelândia)", 8800]
-      ZQN: ["Queenstown (Nova Zelândia)", 9200]
       SYD: ["Sydney (Austrália)", 8500]
       MEL: ["Melbourne (Austrália)", 8500]
       BJS: ["Pequim (China)", 7000]
       SHA: ["Xangai (China)", 7000]
-      TYO: ["Tóquio (Japão)", 7500]
-      OSA: ["Osaka (Japão)", 7500]
+      NRT: ["Tóquio Narita (Japão)", 7500]
+      HND: ["Tóquio Haneda (Japão)", 7500]
+      KIX: ["Osaka Kansai (Japão)", 7500]
 
   america_norte:
     titulo: "🇺🇸🇨🇦 EUA e Canadá"
@@ -113,14 +110,14 @@ grupos:
     epoca: []
     ref_origem: GRU
     destinos:
-      NYC: ["Nova York (EUA)", 4200]
+      JFK: ["Nova York JFK (EUA)", 4200]
+      EWR: ["Nova York Newark (EUA)", 4200]
       MIA: ["Miami (EUA)", 3800]
-      ORL: ["Orlando (EUA)", 3800]
+      FLL: ["Fort Lauderdale (EUA)", 3800]
+      MCO: ["Orlando (EUA)", 3800]
       LAX: ["Los Angeles (EUA)", 4800]
       SFO: ["São Francisco (EUA)", 5000]
-      LAS: ["Las Vegas (EUA)", 5000]
-      YTO: ["Toronto (Canadá)", 5500]
-      YMQ: ["Montreal (Canadá)", 5500]
+      YUL: ["Montreal (Canadá)", 5500]
       YVR: ["Vancouver (Canadá)", 6000]
       YYC: ["Calgary (Canadá)", 6000]
 
@@ -133,22 +130,12 @@ grupos:
     destinos:
       AUA: ["Aruba", 2800]
       CUR: ["Curaçao", 2800]
-      BON: ["Bonaire", 3200]
       ADZ: ["San Andrés (Colômbia)", 3200]
-      SJU: ["San Juan (Porto Rico)", 4500]
       MBJ: ["Montego Bay (Jamaica)", 4500]
       NAS: ["Nassau (Bahamas)", 4500]
-      BGI: ["Barbados", 5500]
-      GCM: ["Grand Cayman", 5500]
       SXM: ["St. Maarten", 5500]
       PLS: ["Turks e Caicos", 5500]
-      STT: ["St. Thomas (Ilhas Virgens)", 5500]
-      ANU: ["Antígua", 5500]
-      UVF: ["Santa Lúcia", 5500]
-      GND: ["Granada", 5500]
-      FDF: ["Martinica", 5500]
-      PTP: ["Guadalupe", 5500]
-      POS: ["Trinidad e Tobago", 5500]
+      BGI: ["Barbados", 5500]
 
   patagonia:
     titulo: "🏔️ Patagônia"
@@ -159,9 +146,6 @@ grupos:
     destinos:
       BRC: ["Bariloche (AR)", 2400]
       CPC: ["San Martín de los Andes (AR)", 3000]
-      EQS: ["Esquel (AR)", 3000]
-      PMY: ["Puerto Madryn (AR)", 2800]
-      REL: ["Trelew (AR)", 2800]
       FTE: ["El Calafate (AR)", 2800]
       USH: ["Ushuaia (AR)", 2800]
       PMC: ["Puerto Montt (CL)", 2400]
@@ -179,15 +163,11 @@ grupos:
     destinos:
       TBS: ["Tbilisi (Geórgia)", 5500]
       GYD: ["Baku (Azerbaijão)", 5500]
-      EVN: ["Yerevan (Armênia)", 5500]
-      TAS: ["Tashkent (Uzbequistão)", 5500]
       KEF: ["Reykjavík (Islândia)", 5500]
       SEZ: ["Seychelles", 7000]
       MRU: ["Maurício", 7000]
       MLE: ["Maldivas", 7000]
       ZNZ: ["Zanzibar (Tanzânia)", 7000]
-      CMB: ["Colombo (Sri Lanka)", 7000]
-      KTM: ["Katmandu (Nepal)", 7000]
       PPT: ["Taiti", 9000]
 
 # Varredura "para onde está barato": procura TODOS os destinos saindo da origem
