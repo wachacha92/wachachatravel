@@ -1,0 +1,184 @@
+# =====================================================================
+#  BOT DE PASSAGENS — CONFIGURAÇÃO
+#  Edite este arquivo direto no GitHub (ícone de lápis) para ajustar.
+# =====================================================================
+
+# Quantos meses à frente procurar
+meses_a_frente: 12
+
+# Não alertar viagens com saída em menos de X dias
+antecedencia_minima_dias: 21
+
+# Períodos em que você JÁ tem viagem (nenhuma data de ida/volta pode cair aqui)
+periodos_bloqueados:
+  - [2026-12-20, 2027-01-12]   # Itália (fim de ano)
+  - [2027-03-01, 2027-04-30]   # Finlândia e outros
+  - [2027-06-01, 2027-07-31]   # Alemanha/Praga e julho
+
+# Duração da viagem (dias entre ida e volta)
+duracao:
+  longa: [10, 16]   # Europa, Ásia, Oceania, destinos incomuns
+  curta: [3, 8]     # EUA, Canadá, Caribe, Patagônia
+
+# Desconto mínimo em relação à média para alertar
+desconto_minimo: 0.15                 # 15%
+desconto_minimo_fora_epoca: 0.25      # 25% (Europa/Ásia fora da época preferida)
+
+# Média: usa o histórico do próprio bot quando houver dias suficientes
+media_janela_dias: 60
+media_min_dias: 5
+
+# Reenviar alerta da mesma viagem só se cair mais X% ou após N dias
+realerta_queda: 0.05
+realerta_dias: 7
+
+# Ajuste de preço de referência para saídas de POA quando a referência é de GRU
+ajuste_poa: 600
+
+# Mensagem "estou vivo" no Telegram uma vez por semana (segunda de manhã)
+aviso_semanal: true
+
+# ---------------------------------------------------------------------
+# GRUPOS DE DESTINOS
+#   origens:      de onde procurar
+#   duracao:      longa | curta
+#   epoca:        meses preferidos (vazio = qualquer mês)
+#   ref_origem:   referência de preço baseada em GRU ou POA
+#   destinos:     código IATA da cidade: [nome, preço de referência (ida e volta, por pessoa)]
+#   teto:         (só incomuns) alerta se o preço ficar até esse valor
+# ---------------------------------------------------------------------
+grupos:
+
+  europa:
+    titulo: "🇪🇺 Europa"
+    origens: [POA, GRU]
+    duracao: longa
+    epoca: [8, 9]
+    ref_origem: GRU
+    destinos:
+      ZAG: ["Zagreb (Croácia)", 5800]
+      SPU: ["Split (Croácia)", 5800]
+      DBV: ["Dubrovnik (Croácia)", 5800]
+      ATH: ["Atenas (Grécia)", 5200]
+      WAW: ["Varsóvia (Polônia)", 5500]
+      KRK: ["Cracóvia (Polônia)", 5500]
+      CPH: ["Copenhague (Dinamarca)", 5500]
+      STO: ["Estocolmo (Suécia)", 5500]
+
+  asia_oceania:
+    titulo: "🌏 Ásia e Oceania"
+    origens: [POA, GRU]
+    duracao: longa
+    epoca: []           # cada destino pode ter época própria abaixo
+    epoca_por_destino:
+      SEL: [10, 11]
+      BJS: [10, 11]
+      SHA: [10, 11]
+      TYO: [10, 11]
+      OSA: [10, 11]
+    ref_origem: GRU
+    destinos:
+      SEL: ["Seul (Coreia do Sul)", 7000]
+      AKL: ["Auckland (Nova Zelândia)", 8500]
+      CHC: ["Christchurch (Nova Zelândia)", 8800]
+      ZQN: ["Queenstown (Nova Zelândia)", 9200]
+      SYD: ["Sydney (Austrália)", 8500]
+      MEL: ["Melbourne (Austrália)", 8500]
+      BJS: ["Pequim (China)", 7000]
+      SHA: ["Xangai (China)", 7000]
+      TYO: ["Tóquio (Japão)", 7500]
+      OSA: ["Osaka (Japão)", 7500]
+
+  america_norte:
+    titulo: "🇺🇸🇨🇦 EUA e Canadá"
+    origens: [POA, GRU]
+    duracao: curta
+    epoca: []
+    ref_origem: GRU
+    destinos:
+      NYC: ["Nova York (EUA)", 4200]
+      MIA: ["Miami (EUA)", 3800]
+      ORL: ["Orlando (EUA)", 3800]
+      LAX: ["Los Angeles (EUA)", 4800]
+      SFO: ["São Francisco (EUA)", 5000]
+      LAS: ["Las Vegas (EUA)", 5000]
+      YTO: ["Toronto (Canadá)", 5500]
+      YMQ: ["Montreal (Canadá)", 5500]
+      YVR: ["Vancouver (Canadá)", 6000]
+      YYC: ["Calgary (Canadá)", 6000]
+
+  caribe:
+    titulo: "🏝️ Caribe"
+    origens: [POA, GRU]
+    duracao: curta
+    epoca: []
+    ref_origem: GRU
+    destinos:
+      AUA: ["Aruba", 2800]
+      CUR: ["Curaçao", 2800]
+      BON: ["Bonaire", 3200]
+      ADZ: ["San Andrés (Colômbia)", 3200]
+      SJU: ["San Juan (Porto Rico)", 4500]
+      MBJ: ["Montego Bay (Jamaica)", 4500]
+      NAS: ["Nassau (Bahamas)", 4500]
+      BGI: ["Barbados", 5500]
+      GCM: ["Grand Cayman", 5500]
+      SXM: ["St. Maarten", 5500]
+      PLS: ["Turks e Caicos", 5500]
+      STT: ["St. Thomas (Ilhas Virgens)", 5500]
+      ANU: ["Antígua", 5500]
+      UVF: ["Santa Lúcia", 5500]
+      GND: ["Granada", 5500]
+      FDF: ["Martinica", 5500]
+      PTP: ["Guadalupe", 5500]
+      POS: ["Trinidad e Tobago", 5500]
+
+  patagonia:
+    titulo: "🏔️ Patagônia"
+    origens: [POA]
+    duracao: curta
+    epoca: []
+    ref_origem: POA
+    destinos:
+      BRC: ["Bariloche (AR)", 2400]
+      CPC: ["San Martín de los Andes (AR)", 3000]
+      EQS: ["Esquel (AR)", 3000]
+      PMY: ["Puerto Madryn (AR)", 2800]
+      REL: ["Trelew (AR)", 2800]
+      FTE: ["El Calafate (AR)", 2800]
+      USH: ["Ushuaia (AR)", 2800]
+      PMC: ["Puerto Montt (CL)", 2400]
+      BBA: ["Balmaceda (CL)", 3000]
+      PUQ: ["Punta Arenas (CL)", 2800]
+      PNT: ["Puerto Natales (CL)", 3000]
+
+  incomuns:
+    titulo: "🌍 Destinos incomuns"
+    origens: [POA, GRU]
+    duracao: longa
+    epoca: []
+    ref_origem: GRU
+    usa_teto: true
+    destinos:
+      TBS: ["Tbilisi (Geórgia)", 5500]
+      GYD: ["Baku (Azerbaijão)", 5500]
+      EVN: ["Yerevan (Armênia)", 5500]
+      TAS: ["Tashkent (Uzbequistão)", 5500]
+      KEF: ["Reykjavík (Islândia)", 5500]
+      SEZ: ["Seychelles", 7000]
+      MRU: ["Maurício", 7000]
+      MLE: ["Maldivas", 7000]
+      ZNZ: ["Zanzibar (Tanzânia)", 7000]
+      CMB: ["Colombo (Sri Lanka)", 7000]
+      KTM: ["Katmandu (Nepal)", 7000]
+      PPT: ["Taiti", 9000]
+
+# Varredura "para onde está barato": procura TODOS os destinos saindo da origem
+# e alerta se cair num país desta lista com preço até o teto da região.
+exploracao:
+  ativa: true
+  origens: [POA, GRU]
+  tetos:
+    5500: [GE, AZ, AM, UZ, KZ, KG, AL, ME, MK, XK, BA, OM, JO, IS, FO, CV]
+    7000: [SC, MU, MV, MG, TZ, RE, LK, NP, BT, MN, LA, KH, MM, PH, VN, NA, BW, RW, KE, ST]
+    9000: [PF, FJ, CK, WS, GL]

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Passagens</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1d2433;--mut:#6b7280;--line:#e7e4dc;--good:#0f7b5f;--goodbg:#e3f4ee;--warn:#9a5b00;--warnbg:#fdf1dc;--acc:#1f4fd1}
+  @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8eaf0;--mut:#9aa3b2;--line:#2a303b;--good:#4fd1a5;--goodbg:#173229;--warn:#f0b45b;--warnbg:#3a2c14;--acc:#7da2ff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 16px 8px;max-width:980px;margin:auto}
+  h1{margin:0;font-size:24px;letter-spacing:-.3px}
+  .sub{color:var(--mut);font-size:13px;margin-top:4px}
+  .wrap{max-width:980px;margin:auto;padding:0 16px 40px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:22px}
+  .kpi span{color:var(--mut);font-size:12px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .row select{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .nome{font-weight:600}
+  .meta{color:var(--mut);font-size:13px;margin-top:2px}
+  .preco{font-size:20px;font-weight:700;text-align:right;white-space:nowrap}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-top:4px}
+  .tag.good{background:var(--goodbg);color:var(--good)}
+  .tag.neu{background:var(--line);color:var(--mut)}
+  .tag.warn{background:var(--warnbg);color:var(--warn)}
+  .det{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .card.open .det{display:block}
+  .links a{color:var(--acc);text-decoration:none;margin-right:14px;font-size:14px}
+  canvas{max-height:220px}
+  .vazio{color:var(--mut);text-align:center;padding:40px 0}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✈️ Radar de Passagens</h1>
+  <div class="sub" id="upd">Carregando…</div>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><b id="k1">–</b><span>rotas monitoradas</span></div>
+    <div class="kpi"><b id="k2">–</b><span>abaixo da média agora</span></div>
+    <div class="kpi"><b id="k3">–</b><span>maior desconto</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <select id="ori"><option value="">Todas as origens</option><option>POA</option><option>GRU</option></select>
+    <select id="ord"><option value="pct">Maior desconto</option><option value="preco">Menor preço</option><option value="nome">Nome</option></select>
+  </div>
+  <div id="lista"></div>
+  <footer>Preços por pessoa, ida e volta, de buscas recentes (Aviasales/Travelpayouts). Confira no site antes de comprar.</footer>
+</div>
+<script>
+const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+const dbr = s => { const [y,m,d]=s.split("-"); return `${d}/${m}/${y.slice(2)}`; };
+let dados, grupo = "", charts = {};
+
+fetch("data.json?" + Date.now()).then(r => r.json()).then(js => {
+  dados = js;
+  document.getElementById("upd").textContent = "Atualizado em " + js.atualizado;
+  const abaixo = js.rotas.filter(r => (r.pct ?? 0) > 0);
+  document.getElementById("k1").textContent = js.rotas.length;
+  document.getElementById("k2").textContent = abaixo.length;
+  const mx = Math.max(0, ...js.rotas.map(r => r.pct ?? 0));
+  document.getElementById("k3").textContent = mx ? Math.round(mx*100) + "%" : "–";
+  const grupos = [...new Set(js.rotas.map(r => r.grupo))];
+  const ch = document.getElementById("chips");
+  ["", ...grupos].forEach(g => {
+    const b = document.createElement("button");
+    b.className = "chip" + (g === "" ? " on" : "");
+    b.textContent = g || "Todos";
+    b.onclick = () => { grupo = g; [...ch.children].forEach(c => c.classList.remove("on")); b.classList.add("on"); render(); };
+    ch.appendChild(b);
+  });
+  render();
+}).catch(() => { document.getElementById("upd").textContent = "Ainda sem dados — rode o bot uma vez."; });
+
+document.getElementById("ori").onchange = render;
+document.getElementById("ord").onchange = render;
+
+function render() {
+  Object.values(charts).forEach(c => c.destroy()); charts = {};
+  const ori = document.getElementById("ori").value, ord = document.getElementById("ord").value;
+  let rs = dados.rotas.filter(r => (!grupo || r.grupo === grupo) && (!ori || r.origem === ori));
+  rs.sort((a,b) => ord === "preco" ? a.preco - b.preco : ord === "nome" ? a.nome.localeCompare(b.nome) : (b.pct ?? -9) - (a.pct ?? -9));
+  const el = document.getElementById("lista");
+  if (!rs.length) { el.innerHTML = '<div class="vazio">Nada por aqui ainda.</div>'; return; }
+  el.innerHTML = rs.map((r,i) => {
+    const p = r.pct;
+    const tag = p == null ? `<span class="tag neu">${r.fonte || ""}</span>`
+      : p >= .15 ? `<span class="tag good">${Math.round(p*100)}% abaixo da média</span>`
+      : p > 0 ? `<span class="tag neu">${Math.round(p*100)}% abaixo</span>`
+      : `<span class="tag neu">${Math.round(-p*100)}% acima</span>`;
+    const esc = r.escalas == null ? "" : r.escalas == 0 ? " · direto" : ` · ${r.escalas} escala${r.escalas>1?"s":""}`;
+    return `<div class="card" data-i="${i}">
+      <div class="top"><div>
+        <div class="nome">${r.nome}</div>
+        <div class="meta">${r.origem} → ${r.destino} · ${dbr(r.ida)} a ${dbr(r.volta)} (${r.dias} dias)${esc}</div>
+        ${tag} ${r.fora_epoca ? '<span class="tag warn">fora da época</span>' : ""}
+      </div><div class="preco">${brl(r.preco)}<div class="meta">${r.media ? "média " + brl(r.media) : ""}</div></div></div>
+      <div class="det"><canvas id="c${i}"></canvas>
+        <div class="meta" style="margin:8px 0">${r.fonte || ""}</div>
+        <div class="links"><a href="${r.google}" target="_blank">Google Flights</a>${r.link ? `<a href="${r.link}" target="_blank">Aviasales</a>` : ""}</div>
+      </div></div>`;
+  }).join("");
+  [...el.children].forEach(c => c.onclick = e => {
+    if (e.target.tagName === "A") return;
+    c.classList.toggle("open");
+    const i = c.dataset.i, r = rs[i];
+    if (c.classList.contains("open") && !charts[i]) {
+      const lab = r.serie.map(s => dbr(s[0])), val = r.serie.map(s => s[1]);
+      const ds = [{label: "Menor preço do dia", data: val, borderColor: "#1f4fd1", backgroundColor: "#1f4fd122", fill: true, tension: .25, pointRadius: 2}];
+      if (r.media) ds.push({label: "Média", data: val.map(() => r.media), borderColor: "#9aa3b2", borderDash: [5,4], pointRadius: 0});
+      charts[i] = new Chart(document.getElementById("c" + i), {type: "line", data: {labels: lab, datasets: ds},
+        options: {plugins: {legend: {display: true, labels: {boxWidth: 10}}}, scales: {y: {ticks: {callback: v => brl(v)}}}}});
+    }
+  });
+}
+</script>
+</body>
+</html>
