@@ -36,6 +36,30 @@
 "coletado_em": "2026-12-12T14:23+00:00"
 },
 {
+"origem": "GRU",
+"destino": "AKL",
+"price": 15388,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-23",
+"transfers": 2,
+"airline": "United",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDR1JVcgUSA0FLTBoaEgoyMDI3LTA5LTIzagUSA0FLTHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:33+00:00"
+},
+{
+"origem": "GRU",
+"destino": "ATH",
+"price": 5973,
+"departure_at": "2027-08-13",
+"return_at": "2027-08-26",
+"transfers": 1,
+"airline": "Air Europa",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTNqBRIDR1JVcgUSA0FUSBoaEgoyMDI3LTA4LTI2agUSA0FUSHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:32+00:00"
+},
+{
 "origem": "POA",
 "destino": "AUA",
 "price": 3800,
@@ -49,6 +73,18 @@
 },
 {
 "origem": "POA",
+"destino": "AUA",
+"price": 3660,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-17",
+"transfers": 2,
+"airline": "Gol, Avianca",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDUE9BcgUSA0FVQRoaEgoyMDI3LTA5LTE3agUSA0FVQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:37+00:00"
+},
+{
+"origem": "POA",
 "destino": "BRC",
 "price": 5113,
 "departure_at": "2027-02-12",
@@ -58,6 +94,18 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDUE9BcgUSA0JSQxoaEgoyMDI3LTAyLTE5agUSA0JSQ3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "coletado_em": "2026-12-12T14:25+00:00"
+},
+{
+"origem": "GRU",
+"destino": "CPH",
+"price": 6978,
+"departure_at": "2027-08-13",
+"return_at": "2027-08-26",
+"transfers": 1,
+"airline": "LATAM, Tap Air Portugal",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTNqBRIDR1JVcgUSA0NQSBoaEgoyMDI3LTA4LTI2agUSA0NQSHIFEgNHUlVCAQFIAZgBAQ==&hl=en-US&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:33+00:00"
 },
 {
 "origem": "POA",
@@ -97,6 +145,18 @@
 },
 {
 "origem": "POA",
+"destino": "LAX",
+"price": 6300,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-17",
+"transfers": 2,
+"airline": "Gol, American",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDUE9BcgUSA0xBWBoaEgoyMDI3LTA5LTE3agUSA0xBWHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:35+00:00"
+},
+{
+"origem": "POA",
 "destino": "MBJ",
 "price": 11475,
 "departure_at": "2027-01-15",
@@ -130,6 +190,30 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDUE9BcgUSA01JQRoaEgoyMDI3LTAyLTE5agUSA01JQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "coletado_em": "2026-12-12T14:24+00:00"
+},
+{
+"origem": "POA",
+"destino": "MIA",
+"price": 5011,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-17",
+"transfers": 2,
+"airline": "Gol, Avianca",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDUE9BcgUSA01JQRoaEgoyMDI3LTA5LTE3agUSA01JQXIFEgNQT0FCAQFIAZgBAQ==&hl=en-US&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:35+00:00"
+},
+{
+"origem": "GRU",
+"destino": "MLE",
+"price": 10923,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-23",
+"transfers": 1,
+"airline": "Emirates, flydubai",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDR1JVcgUSA01MRRoaEgoyMDI3LTA5LTIzagUSA01MRXIFEgNHUlVCAQFIAZgBAQ==&hl=en-US&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:44+00:00"
 },
 {
 "origem": "POA",
@@ -169,6 +253,18 @@
 },
 {
 "origem": "POA",
+"destino": "NYC",
+"price": 4620,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-17",
+"transfers": 2,
+"airline": "Gol, Avianca",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDUE9BcgUSA0pGSxoaEgoyMDI3LTA5LTE3agUSA0pGS3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:35+00:00"
+},
+{
+"origem": "POA",
 "destino": "ORL",
 "price": 9029,
 "departure_at": "2027-01-15",
@@ -178,6 +274,18 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMTVqBRIDUE9BcgUSA01DTxoaEgoyMDI3LTAxLTIyagUSA01DT3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "coletado_em": "2026-12-12T14:19+00:00"
+},
+{
+"origem": "POA",
+"destino": "ORL",
+"price": 3965,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-17",
+"transfers": 2,
+"airline": "Gol, Avianca",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDUE9BcgUSA01DTxoaEgoyMDI3LTA5LTE3agUSA01DT3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:35+00:00"
 },
 {
 "origem": "POA",
@@ -238,6 +346,18 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDUE9BcgUSA1BVURoaEgoyMDI3LTAyLTE5agUSA1BVUXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "coletado_em": "2026-12-12T14:26+00:00"
+},
+{
+"origem": "GRU",
+"destino": "SEL",
+"price": 9970,
+"departure_at": "2027-10-15",
+"return_at": "2027-10-28",
+"transfers": 1,
+"airline": "Qatar Airways",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMTVqBRIDR1JVcgUSA0lDThoaEgoyMDI3LTEwLTI4agUSA0lDTnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:33+00:00"
 },
 {
 "origem": "POA",
@@ -310,6 +430,30 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDUE9BcgUSA1NZRBoaEgoyMDI3LTAyLTI1agUSA1NZRHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "coletado_em": "2026-12-12T14:23+00:00"
+},
+{
+"origem": "GRU",
+"destino": "SYD",
+"price": 11046,
+"departure_at": "2027-09-10",
+"return_at": "2027-09-23",
+"transfers": 1,
+"airline": "LATAM",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTBqBRIDR1JVcgUSA1NZRBoaEgoyMDI3LTA5LTIzagUSA1NZRHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:34+00:00"
+},
+{
+"origem": "GRU",
+"destino": "TYO",
+"price": 9048,
+"departure_at": "2027-10-15",
+"return_at": "2027-10-28",
+"transfers": 1,
+"airline": "Qatar Airways",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMTVqBRIDR1JVcgUSA05SVBoaEgoyMDI3LTEwLTI4agUSA05SVHIFEgNHUlVCAQFIAZgBAQ==&hl=en-US&curr=BRL",
+"fonte_dado": "google",
+"coletado_em": "2026-12-12T14:35+00:00"
 },
 {
 "origem": "POA",
