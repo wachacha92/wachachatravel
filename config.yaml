@@ -35,6 +35,16 @@ realerta_dias: 7
 # Ajuste de preço de referência para saídas de POA quando a referência é de GRU
 ajuste_poa: 600
 
+# Consultas simultâneas à Travelpayouts
+paralelo: 4
+
+# Google Flights (experimental): 1 combinação de datas por rota a cada rodada,
+# girando os meses ao longo do dia. Se o Google bloquear, o bot segue sem ele.
+google_flights:
+  ativo: true
+  origens: [POA]
+  grupos_ignorados: [incomuns]
+
 # Mensagem "estou vivo" no Telegram uma vez por semana (segunda de manhã)
 aviso_semanal: true
 
@@ -61,7 +71,7 @@ grupos:
       DBV: ["Dubrovnik (Croácia)", 5800]
       ATH: ["Atenas (Grécia)", 5200]
       WAW: ["Varsóvia (Polônia)", 5500]
-      KRK: ["Cracóvia (Polônia)", 5500]
+      KRK: ["Kraków (Polônia)", 5500]
       CPH: ["Copenhague (Dinamarca)", 5500]
       STO: ["Estocolmo (Suécia)", 5500]
 
