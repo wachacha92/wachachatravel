@@ -325,9 +325,12 @@ def notificar(texto):
             print(f"  ! {nome}:", e)
 
 
+ESPECIAIS = {"GRU-EXEC": "GRU · 💺 EXECUTIVA", "POA-CARNAVAL": "POA · 🎭 CARNAVAL"}
+
+
 def formatar(a):
     exec_ = a["origem"] == "GRU-EXEC"
-    linhas = [f"<b>{html.escape(a['nome'])}</b> — saindo de {'GRU · 💺 EXECUTIVA' if exec_ else a['origem']}",
+    linhas = [f"<b>{html.escape(a['nome'])}</b> — saindo de {ESPECIAIS.get(a['origem'], a['origem'])}",
               f"💰 <b>{brl(a['preco'])}</b> por pessoa (ida e volta{', executiva' if exec_ else ''})"]
     if a.get("media"):
         linhas.append(f"📉 {a['pct']:.0%} abaixo da média de {brl(a['media'])} ({a['fonte']})")
@@ -477,10 +480,10 @@ def main():
                     continue
                 if quando > agora_utc - dt.timedelta(hours=12):
                     local_ok = True
-                if e["origem"] == "GRU-EXEC":  # executiva saindo de GRU: rota à parte
+                if e["origem"] in ESPECIAIS:  # executiva / carnaval: rota à parte
                     for gid_e, g_e in cfg["grupos"].items():
                         if e["destino"] in g_e["destinos"]:
-                            coleta.setdefault((gid_e, "GRU-EXEC", e["destino"]), []).append(e)
+                            coleta.setdefault((gid_e, e["origem"], e["destino"]), []).append(e)
                             n_local += 1
                             break
                     continue
@@ -526,11 +529,13 @@ def main():
         for dest, (nome, ref) in g["destinos"].items():
             monitorados.add(dest)
             epoca = (g.get("epoca_por_destino") or {}).get(dest, g.get("epoca") or [])
-            origens_rota = list(g["origens"]) + (["GRU-EXEC"] if (gid, "GRU-EXEC", dest) in coleta else [])
+            origens_rota = list(g["origens"]) + [o for o in ESPECIAIS if (gid, o, dest) in coleta]
             for origem in origens_rota:
                 melhor_rota = None
                 brutos = coleta.get((gid, origem, dest), [])
-                ok = filtrar(brutos, faixa, cfg)
+                carnaval = origem == "POA-CARNAVAL"
+                faixa_r = (cfg.get("carnaval") or {}).get("duracao", [4, 10]) if carnaval else faixa
+                ok = filtrar(brutos, faixa_r, cfg)
                 stats["bilhetes"] += len(ok)
                 melhor_por_mes = {}
                 for b in ok:  # já ordenado por preço
@@ -561,9 +566,12 @@ def main():
                                            if origem == "POA" and g.get("ref_origem", "GRU") == "GRU" else 0)
                     if origem == "GRU-EXEC":
                         ref_aj = float(ref) * cfg.get("fator_executiva", 4.5)
+                    if carnaval:  # feriado: referência mais alta que o normal
+                        ref_aj = (float(ref) + (cfg.get("ajuste_poa", 600) if g.get("ref_origem", "GRU") == "GRU" else 0)) \
+                            * (cfg.get("carnaval") or {}).get("fator_preco", 1.3)
                     if not media:
                         media, fonte = ref_aj, "referência inicial"
-                    fora =bool(epoca) and ida.month not in epoca
+                    fora = bool(epoca) and ida.month not in epoca and not carnaval
                     minimo = cfg["desconto_minimo_fora_epoca"] if fora else cfg["desconto_minimo"]
                     pct = (media - preco) / media
                     item.update(media=media, fonte=fonte, pct=pct, fora_epoca=fora)
