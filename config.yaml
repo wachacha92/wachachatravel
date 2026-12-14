@@ -18,7 +18,10 @@ periodos_bloqueados:
 # Duração da viagem (dias entre ida e volta)
 duracao:
   longa: [10, 16]   # Europa, Ásia, Oceania, destinos incomuns
-  curta: [3, 8]     # EUA, Canadá, Caribe, Patagônia
+  curta: [3, 8]     # reserva (não usado pelos grupos atuais)
+  america_norte: [10, 14]   # EUA e Canadá
+  caribe: [6, 7]
+  patagonia: [5, 8]
 
 # Desconto mínimo em relação à média para alertar
 desconto_minimo: 0.15                 # 15%
@@ -106,7 +109,7 @@ grupos:
   america_norte:
     titulo: "🇺🇸🇨🇦 EUA e Canadá"
     origens: [POA, GRU]
-    duracao: curta
+    duracao: america_norte
     epoca: []
     ref_origem: GRU
     destinos:
@@ -124,7 +127,7 @@ grupos:
   caribe:
     titulo: "🏝️ Caribe"
     origens: [POA, GRU]
-    duracao: curta
+    duracao: caribe
     epoca: []
     ref_origem: GRU
     destinos:
@@ -140,7 +143,7 @@ grupos:
   patagonia:
     titulo: "🏔️ Patagônia"
     origens: [POA]
-    duracao: curta
+    duracao: patagonia
     epoca: []
     ref_origem: POA
     destinos:
@@ -169,6 +172,16 @@ grupos:
       MLE: ["Maldivas", 7000]
       ZNZ: ["Zanzibar (Tanzânia)", 7000]
       PPT: ["Taiti", 9000]
+
+# Feriadão de Carnaval 2027 (sáb 06/02 a qua 10/02): busca extra saindo de POA,
+# com datas fixas e média própria (feriado costuma ser mais caro)
+carnaval:
+  ativo: true
+  ida_entre: [2027-02-04, 2027-02-07]
+  volta_entre: [2027-02-10, 2027-02-14]
+  duracao: [5, 10]
+  fator_preco: 1.3
+  grupos: [caribe, patagonia, america_norte]
 
 # Varredura "para onde está barato": procura TODOS os destinos saindo da origem
 # e alerta se cair num país desta lista com preço até o teto da região.
