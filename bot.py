@@ -353,6 +353,43 @@ def formatar(a):
     return "\n".join(linhas)
 
 
+# ------------------------------------------------- descobertas (Ofertas de voos do Google)
+COMUNS = {"LIS", "OPO", "MAD", "BCN", "CDG", "ORY", "FCO", "MXP", "LHR", "LGW", "MIA", "MCO", "JFK",
+          "SCL", "EZE", "AEP", "CUN", "DXB", "SHJ", "IST", "SAW", "CPT",
+          "PUJ", "SDQ", "STI", "LRM", "HAV", "VRA", "PAP"}  # comuns + R. Dominicana, Cuba, Haiti
+
+
+def avaliar_descobertas(cfg, descobertas):
+    """Destinos fora da lista que o Google marcou como bem abaixo do preço normal."""
+    minimo = (cfg.get("descobertas") or {}).get("desconto_minimo", 0.20)
+    melhores = {}
+    for e in descobertas:
+        pct = e.get("google_pct")
+        if not pct or pct < minimo or e["destino"] in COMUNS:
+            continue
+        ida, volta = para_data(e["departure_at"]), para_data(e["return_at"])
+        if bloqueado(ida, volta, cfg):
+            continue
+        k = (e["origem"], e["destino"])
+        if k not in melhores or e["price"] < melhores[k]["price"]:
+            melhores[k] = e
+    saida = []
+    for (origem, dest), e in melhores.items():
+        ida, volta = para_data(e["departure_at"]), para_data(e["return_at"])
+        saida.append({
+            "grupo": "descobertas", "titulo_grupo": "🌍 Descobertas do Google (fora da lista)",
+            "origem": origem, "destino": dest, "nome": e.get("nome", dest), "mes": f"{ida:%Y-%m}",
+            "preco": float(e["price"]), "ida": ida, "volta": volta, "dias": (volta - ida).days,
+            "cia": "", "escalas": e.get("transfers"), "link": "",
+            "google": e.get("link") or link_google(origem, dest, ida, volta),
+            "fonte_dado": "google", "google_nivel": "low",
+            "media": float(e["google_normal"]), "fonte": "preço normal segundo o Google",
+            "pct": e["google_pct"], "fora_epoca": False,
+        })
+    print(f"Descobertas do Google: {len(saida)} de {len(descobertas)} ofertas fora da lista passaram.")
+    return saida
+
+
 # ----------------------------------------------------------------- exploração
 def carregar_cidades():
     """Mapa código IATA da cidade -> (nome, país). Atualiza a cada 30 dias."""
@@ -467,6 +504,7 @@ def main():
 
     # preços do Google coletados no seu PC (radar_local.py -> data/google_local.json)
     local_ok = False
+    descobertas = []
     arq_local = os.path.join(DATA, "google_local.json")
     if os.path.exists(arq_local):
         try:
@@ -476,6 +514,10 @@ def main():
             n_local = 0
             for e in locais:
                 quando = dt.datetime.fromisoformat(e["coletado_em"])
+                if e.get("tipo") == "descoberta":  # "Ofertas de voos" do Google: destino fora da lista
+                    if quando >= agora_utc - dt.timedelta(hours=36):
+                        descobertas.append(e)
+                    continue
                 if quando < agora_utc - dt.timedelta(hours=36):
                     continue
                 if quando > agora_utc - dt.timedelta(hours=12):
@@ -582,6 +624,11 @@ def main():
                             item["media"], item["fonte"] = None, f"dentro do teto de {brl(ref_aj)} para destinos incomuns"
                     else:
                         passa = pct >= minimo
+                    # o próprio Google informou o "preço normal" da rota ("Ofertas de voos")
+                    gp = t.get("google_pct")
+                    if gp and t.get("google_normal") and gp > (item["pct"] or 0):
+                        item.update(media=float(t["google_normal"]), fonte="preço normal segundo o Google", pct=gp)
+                        passa = passa or gp >= minimo
                     if passa:
                         candidatos.append(item)
                     if not melhor_rota or preco < melhor_rota["preco"]:
@@ -591,6 +638,7 @@ def main():
                 print(f"{origem}->{dest}: " + (brl(melhor_rota['preco']) if melhor_rota else "sem preço"))
 
     candidatos += explorar(cfg, monitorados)
+    candidatos += avaliar_descobertas(cfg, descobertas)
 
     # ---- alertas (um por rota/datas, sem repetir)
     enviar = []
@@ -605,7 +653,7 @@ def main():
             estado[chave] = {"preco": a["preco"], "data": hoje.isoformat()}
 
     if enviar:
-        ordem = list(cfg["grupos"].keys()) + ["exploracao"]
+        ordem = list(cfg["grupos"].keys()) + ["exploracao", "descobertas"]
         enviar.sort(key=lambda x: (ordem.index(x["grupo"]), x["preco"]))
         blocos, atual = ["✈️ <b>PROMOÇÃO DE PASSAGENS</b>"], None
         for a in enviar:
