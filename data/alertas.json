@@ -342,5 +342,13 @@
  "POA-CARNAVAL-PMC-2027-02": {
   "preco": 2488.0,
   "data": "2026-12-15"
+ },
+ "POA-CARNAVAL-PUQ-2027-02": {
+  "preco": 2650.0,
+  "data": "2026-12-15"
+ },
+ "GRU-EXEC-MRU-2027-11": {
+  "preco": 24183.0,
+  "data": "2026-12-15"
  }
 }
