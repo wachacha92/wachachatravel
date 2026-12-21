@@ -5929,7 +5929,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "JFK",
-"price": 6314,
+"price": 5949,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": null,
@@ -5937,7 +5937,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0pGSxoaEgoyMDI3LTAyLTE0agUSA0pGS3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-20T00:09+00:00"
+"coletado_em": "2026-12-21T17:28+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -8976,6 +8976,20 @@
 "coletado_em": "2026-12-14T18:43+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "MLE",
+"price": 11206,
+"departure_at": "2027-05-11",
+"return_at": "2027-05-23",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMTFqBRIDUE9BcgUSA01MRRoaEgoyMDI3LTA1LTIzagUSA01MRXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-21T17:13+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "MLE",
@@ -11137,7 +11151,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "PNT",
-"price": 3931,
+"price": 3790,
 "departure_at": "2027-02-06",
 "return_at": "2027-02-12",
 "transfers": null,
@@ -11145,7 +11159,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDZqBRIDUE9BcgUSA1BOVBoaEgoyMDI3LTAyLTEyagUSA1BOVHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-15T22:21+00:00"
+"coletado_em": "2026-12-21T17:27+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -16024,6 +16038,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-14T18:45+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "ZNZ",
+"price": 13305,
+"departure_at": "2027-05-04",
+"return_at": "2027-05-17",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDUE9BcgUSA1pOWhoaEgoyMDI3LTA1LTE3agUSA1pOWnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"coletado_em": "2026-12-21T17:15+00:00"
 },
 {
 "origem": "POA",
