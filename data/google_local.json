@@ -6770,6 +6770,20 @@
 "coletado_em": "2026-12-16T11:37+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "KEF",
+"price": 9499,
+"departure_at": "2027-01-31",
+"return_at": "2027-02-11",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMzFqBRIDUE9BcgUSA0tFRhoaEgoyMDI3LTAyLTExagUSA0tFRnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:18+00:00"
+},
+{
 "origem": "GRU-EXEC",
 "classe": "executiva",
 "destino": "KEF",
@@ -7447,7 +7461,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "LAX",
-"price": 7784,
+"price": 8006,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": null,
@@ -7455,7 +7469,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0xBWBoaEgoyMDI3LTAyLTE0agUSA0xBWHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-20T00:31+00:00"
+"coletado_em": "2026-12-22T17:26+00:00"
 },
 {
 "origem": "POA",
@@ -8455,7 +8469,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "MCO",
-"price": 7624,
+"price": 7316,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": null,
@@ -8463,7 +8477,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA01DTxoaEgoyMDI3LTAyLTE0agUSA01DT3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-15T23:39+00:00"
+"coletado_em": "2026-12-22T17:22+00:00"
 },
 {
 "origem": "POA",
@@ -9207,7 +9221,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "MIA",
-"price": 5028,
+"price": 5069,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": null,
@@ -9215,7 +9229,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA01JQRoaEgoyMDI3LTAyLTE0agUSA01JQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-15T22:23+00:00"
+"coletado_em": "2026-12-22T17:13+00:00"
 },
 {
 "origem": "POA",
@@ -9824,6 +9838,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-18T17:24+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "MRU",
+"price": 10982,
+"departure_at": "2027-01-28",
+"return_at": "2027-02-10",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjhqBRIDUE9BcgUSA01SVRoaEgoyMDI3LTAyLTEwagUSA01SVXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:21+00:00"
 },
 {
 "origem": "GRU",
@@ -11806,16 +11834,12 @@
 "price": 2441,
 "departure_at": "2027-01-29",
 "return_at": "2027-02-05",
-"transfers": 1,
+"transfers": null,
 "airline": "",
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjlqBRIDUE9BcgUSA1BOVBoaEgoyMDI3LTAyLTA1agUSA1BOVHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "low",
-"google_normal": 4299,
-"google_pct": 0.432,
-"tipo": "lista",
-"nome": "Puerto Natales (Chile)",
-"coletado_em": "2026-12-22T17:11+00:00"
+"coletado_em": "2026-12-22T17:14+00:00"
 },
 {
 "origem": "POA",
@@ -11876,6 +11900,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-21T11:21+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "PNT",
+"price": 2521,
+"departure_at": "2027-02-20",
+"return_at": "2027-02-27",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMjBqBRIDUE9BcgUSA1BOVBoaEgoyMDI3LTAyLTI3agUSA1BOVHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:14+00:00"
 },
 {
 "origem": "POA",
@@ -11974,6 +12012,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-15T23:40+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "PPT",
+"price": 12166,
+"departure_at": "2027-01-28",
+"return_at": "2027-02-13",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjhqBRIDUE9BcgUSA1BQVBoaEgoyMDI3LTAyLTEzagUSA1BQVHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:26+00:00"
 },
 {
 "origem": "GRU-EXEC",
@@ -13380,6 +13432,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-16T11:38+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "SEZ",
+"price": 9833,
+"departure_at": "2027-01-27",
+"return_at": "2027-02-08",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjdqBRIDUE9BcgUSA1NFWhoaEgoyMDI3LTAyLTA4agUSA1NFWnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:19+00:00"
 },
 {
 "origem": "GRU-EXEC",
@@ -15018,6 +15084,20 @@
 "coletado_em": "2026-12-16T11:20+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "TBS",
+"price": 8471,
+"departure_at": "2027-01-30",
+"return_at": "2027-02-15",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMzBqBRIDUE9BcgUSA1RCUxoaEgoyMDI3LTAyLTE1agUSA1RCU3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-22T17:15+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "TBS",
@@ -15793,7 +15873,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "YUL",
-"price": 6595,
+"price": 6097,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": null,
@@ -15801,7 +15881,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA1lVTBoaEgoyMDI3LTAyLTE0agUSA1lVTHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-20T00:32+00:00"
+"coletado_em": "2026-12-22T17:28+00:00"
 },
 {
 "origem": "POA",
