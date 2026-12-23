@@ -3716,6 +3716,34 @@
 "coletado_em": "2026-12-23T17:08+00:00"
 },
 {
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "EWR",
+"price": 4955,
+"departure_at": "2027-02-04",
+"return_at": "2027-02-14",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0VXUhoaEgoyMDI3LTAyLTE0agUSA0VXUnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T23:35+00:00"
+},
+{
+"origem": "GRU-CARNAVAL",
+"classe": "economica",
+"destino": "EWR",
+"price": 5563,
+"departure_at": "2027-02-04",
+"return_at": "2027-02-14",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDR1JVcgUSA0VXUhoaEgoyMDI3LTAyLTE0agUSA0VXUnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"coletado_em": "2026-12-23T23:40+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "EWR",
@@ -5836,6 +5864,20 @@
 "coletado_em": "2026-12-17T17:18+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "KEF",
+"price": 8251,
+"departure_at": "2027-09-20",
+"return_at": "2027-10-03",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjBqBRIDUE9BcgUSA0tFRhoaEgoyMDI3LTEwLTAzagUSA0tFRnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"coletado_em": "2026-12-23T23:40+00:00"
+},
+{
 "origem": "GRU-EXEC",
 "classe": "executiva",
 "destino": "KEF",
@@ -5862,6 +5904,20 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-20T00:10+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "KEF",
+"price": 7646,
+"departure_at": "2027-10-28",
+"return_at": "2027-11-10",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMjhqBRIDUE9BcgUSA0tFRhoaEgoyMDI3LTExLTEwagUSA0tFRnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T23:40+00:00"
 },
 {
 "origem": "GRU",
