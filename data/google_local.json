@@ -481,7 +481,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "ATH",
-"price": 5320,
+"price": 5260,
 "departure_at": "2027-08-07",
 "return_at": "2027-08-17",
 "transfers": null,
@@ -489,7 +489,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDdqBRIDR1JVcgUSA0FUSBoaEgoyMDI3LTA4LTE3agUSA0FUSHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "low",
-"coletado_em": "2026-12-18T10:52+00:00"
+"coletado_em": "2026-12-23T10:37+00:00"
 },
 {
 "origem": "GRU-EXEC",
@@ -509,7 +509,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "ATH",
-"price": 5320,
+"price": 5260,
 "departure_at": "2027-09-11",
 "return_at": "2027-09-21",
 "transfers": null,
@@ -517,7 +517,7 @@
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTFqBRIDR1JVcgUSA0FUSBoaEgoyMDI3LTA5LTIxagUSA0FUSHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "low",
-"coletado_em": "2026-12-18T10:52+00:00"
+"coletado_em": "2026-12-23T10:37+00:00"
 },
 {
 "origem": "GRU-EXEC",
@@ -2094,20 +2094,6 @@
 "coletado_em": "2026-12-21T17:10+00:00"
 },
 {
-"origem": "POA-CARNAVAL",
-"classe": "economica",
-"destino": "BRC",
-"price": 6406,
-"departure_at": "2027-02-06",
-"return_at": "2027-02-11",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDZqBRIDUE9BcgUSA0JSQxoaEgoyMDI3LTAyLTExagUSA0JSQ3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "",
-"coletado_em": "2026-12-16T10:50+00:00"
-},
-{
 "origem": "POA",
 "classe": "economica",
 "destino": "BRC",
@@ -2734,20 +2720,6 @@
 "fonte_dado": "google",
 "google_nivel": "",
 "coletado_em": "2026-12-16T11:28+00:00"
-},
-{
-"origem": "POA-CARNAVAL",
-"classe": "economica",
-"destino": "CPC",
-"price": 3438,
-"departure_at": "2027-02-06",
-"return_at": "2027-02-12",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDZqBRIDUE9BcgUSA0NQQxoaEgoyMDI3LTAyLTEyagUSA0NQQ3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "",
-"coletado_em": "2026-12-16T10:51+00:00"
 },
 {
 "origem": "POA",
@@ -12482,6 +12454,20 @@
 "coletado_em": "2026-12-21T17:12+00:00"
 },
 {
+"origem": "GRU",
+"classe": "economica",
+"destino": "STO",
+"price": 4891,
+"departure_at": "2027-08-18",
+"return_at": "2027-08-31",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMThqBRIDR1JVcgUSA0FSThoaEgoyMDI3LTA4LTMxagUSA0FSTnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T10:47+00:00"
+},
+{
 "origem": "GRU-EXEC",
 "classe": "executiva",
 "destino": "STO",
@@ -12494,6 +12480,20 @@
 "fonte_dado": "google",
 "google_nivel": "",
 "coletado_em": "2026-12-16T10:56+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "STO",
+"price": 4891,
+"departure_at": "2027-09-08",
+"return_at": "2027-09-21",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDhqBRIDR1JVcgUSA0FSThoaEgoyMDI3LTA5LTIxagUSA0FSTnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T10:47+00:00"
 },
 {
 "origem": "GRU",
@@ -14283,20 +14283,6 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "ZAG",
-"price": 6173,
-"departure_at": "2027-08-02",
-"return_at": "2027-08-15",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDJqBRIDR1JVcgUSA1pBRxoaEgoyMDI3LTA4LTE1agUSA1pBR3IFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "low",
-"coletado_em": "2026-12-16T10:53+00:00"
-},
-{
-"origem": "GRU",
-"classe": "economica",
-"destino": "ZAG",
 "price": 6111,
 "departure_at": "2027-08-02",
 "return_at": "2027-08-18",
@@ -14320,20 +14306,6 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-20T19:11+00:00"
-},
-{
-"origem": "GRU",
-"classe": "economica",
-"destino": "ZAG",
-"price": 6660,
-"departure_at": "2027-09-21",
-"return_at": "2027-10-04",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjFqBRIDR1JVcgUSA1pBRxoaEgoyMDI3LTEwLTA0agUSA1pBR3IFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "",
-"coletado_em": "2026-12-16T10:53+00:00"
 },
 {
 "origem": "GRU",
@@ -14442,20 +14414,6 @@
 "coletado_em": "2026-12-17T19:45+00:00"
 },
 {
-"origem": "GRU",
-"classe": "economica",
-"destino": "ZNZ",
-"price": 9912,
-"departure_at": "2027-10-19",
-"return_at": "2027-10-31",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMTlqBRIDR1JVcgUSA1pOWhoaEgoyMDI3LTEwLTMxagUSA1pOWnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "low",
-"coletado_em": "2026-12-16T10:47+00:00"
-},
-{
 "origem": "POA",
 "classe": "economica",
 "destino": "ZNZ",
@@ -14468,20 +14426,6 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "coletado_em": "2026-12-17T19:45+00:00"
-},
-{
-"origem": "GRU",
-"classe": "economica",
-"destino": "ZNZ",
-"price": 9912,
-"departure_at": "2027-11-02",
-"return_at": "2027-11-14",
-"transfers": null,
-"airline": "",
-"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTEtMDJqBRIDR1JVcgUSA1pOWhoaEgoyMDI3LTExLTE0agUSA1pOWnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
-"fonte_dado": "google",
-"google_nivel": "low",
-"coletado_em": "2026-12-16T10:47+00:00"
 },
 {
 "origem": "POA",
