@@ -817,6 +817,34 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "AUA",
+"price": 3232,
+"departure_at": "2027-08-16",
+"return_at": "2027-08-22",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTZqBRIDUE9BcgUSA0FVQRoaEgoyMDI3LTA4LTIyagUSA0FVQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:53+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "AUA",
+"price": 3246,
+"departure_at": "2027-09-25",
+"return_at": "2027-10-01",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjVqBRIDUE9BcgUSA0FVQRoaEgoyMDI3LTEwLTAxagUSA0FVQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:53+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "AUA",
 "price": 3235,
 "departure_at": "2027-10-11",
 "return_at": "2027-10-18",
@@ -6312,6 +6340,20 @@
 "coletado_em": "2026-12-19T10:21+00:00"
 },
 {
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "LAX",
+"price": 13041,
+"departure_at": "2027-08-19",
+"return_at": "2027-09-02",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTlqBRIDR1JVcgUSA0xBWBoaEgoyMDI3LTA5LTAyagUSA0xBWHIFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:52+00:00"
+},
+{
 "origem": "POA",
 "classe": "economica",
 "destino": "LAX",
@@ -6346,6 +6388,20 @@
 "tipo": "lista",
 "nome": "Los Angeles (Estados Unidos)",
 "coletado_em": "2026-12-23T17:40+00:00"
+},
+{
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "LAX",
+"price": 13081,
+"departure_at": "2027-09-01",
+"return_at": "2027-09-15",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDFqBRIDR1JVcgUSA0xBWBoaEgoyMDI3LTA5LTE1agUSA0xBWHIFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:52+00:00"
 },
 {
 "origem": "GRU",
@@ -7178,6 +7234,20 @@
 "coletado_em": "2026-12-23T11:50+00:00"
 },
 {
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "MCO",
+"price": 14791,
+"departure_at": "2027-08-12",
+"return_at": "2027-08-25",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTJqBRIDR1JVcgUSA01DTxoaEgoyMDI3LTA4LTI1agUSA01DT3IFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:43+00:00"
+},
+{
 "origem": "POA",
 "classe": "economica",
 "destino": "MCO",
@@ -7230,6 +7300,20 @@
 "tipo": "lista",
 "nome": "Orlando (Estados Unidos)",
 "coletado_em": "2026-12-22T00:43+00:00"
+},
+{
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "MCO",
+"price": 14791,
+"departure_at": "2027-09-01",
+"return_at": "2027-09-14",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDFqBRIDR1JVcgUSA01DTxoaEgoyMDI3LTA5LTE0agUSA01DT3IFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-23T17:43+00:00"
 },
 {
 "origem": "POA",
