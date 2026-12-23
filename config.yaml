@@ -11,7 +11,7 @@ antecedencia_minima_dias: 21
 
 # Períodos em que você JÁ tem viagem (nenhuma data de ida/volta pode cair aqui)
 periodos_bloqueados:
-  - [2026-12-20, 2027-01-12]   # Itália (fim de ano)
+  - [2026-12-20, 2027-02-28]   # Itália (fim de ano); jan e fev fora, em fev só a busca do Carnaval (abaixo)
   - [2027-03-01, 2027-04-30]   # Finlândia e outros
   - [2027-06-01, 2027-07-31]   # Alemanha/Praga e julho
 
@@ -66,6 +66,8 @@ aviso_semanal: true
 #   ref_origem:   referência de preço baseada em GRU ou POA
 #   destinos:     código IATA da cidade: [nome, preço de referência (ida e volta, por pessoa)]
 #   teto:         (só incomuns) alerta se o preço ficar até esse valor
+#   teto_destino: alerta sempre que o destino ficar até esse valor saindo de GRU
+#                 (de POA soma o ajuste_poa; vale também no Carnaval; não vale na executiva)
 # ---------------------------------------------------------------------
 grupos:
 
@@ -112,6 +114,9 @@ grupos:
     duracao: america_norte
     epoca: []
     ref_origem: GRU
+    teto_destino:       # Nova York abaixo de 3 mil sempre vale (de POA: 3.600)
+      JFK: 3000
+      EWR: 3000
     destinos:
       JFK: ["Nova York JFK (EUA)", 4200]
       EWR: ["Nova York Newark (EUA)", 4200]
@@ -182,6 +187,8 @@ carnaval:
   duracao: [5, 10]
   fator_preco: 1.3
   grupos: [caribe, patagonia, america_norte]
+  origens_extra:       # também saindo de outra origem, só para estes destinos
+    GRU: [JFK, EWR]
 
 # Varredura "para onde está barato": procura TODOS os destinos saindo da origem
 # e alerta se cair num país desta lista com preço até o teto da região.

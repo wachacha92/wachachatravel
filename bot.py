@@ -168,7 +168,7 @@ def buscar_mes(origem, destino, mes):
     return js.get("data") or []
 
 
-def filtrar(bilhetes, faixa, cfg):
+def filtrar(bilhetes, faixa, cfg, carnaval=False):
     dmin, dmax = faixa
     limite = hoje + dt.timedelta(days=cfg.get("antecedencia_minima_dias", 21))
     ok = []
@@ -177,7 +177,15 @@ def filtrar(bilhetes, faixa, cfg):
             continue
         ida, volta = para_data(t["departure_at"]), para_data(t["return_at"])
         dias = (volta - ida).days
-        if not (dmin <= dias <= dmax) or ida < limite or bloqueado(ida, volta, cfg):
+        if not (dmin <= dias <= dmax) or ida < limite:
+            continue
+        if carnaval:  # feriado tem janela própria, que vale mesmo dentro de um período bloqueado
+            c = cfg.get("carnaval") or {}
+            i0, i1 = map(para_data, c.get("ida_entre", [ida, ida]))
+            v0, v1 = map(para_data, c.get("volta_entre", [volta, volta]))
+            if not (i0 <= ida <= i1 and v0 <= volta <= v1):
+                continue
+        elif bloqueado(ida, volta, cfg):
             continue
         ok.append((float(t["price"]), ida, volta, dias, t))
     ok.sort(key=lambda x: x[0])
@@ -325,7 +333,8 @@ def notificar(texto):
             print(f"  ! {nome}:", e)
 
 
-ESPECIAIS = {"GRU-EXEC": "GRU · 💺 EXECUTIVA", "POA-CARNAVAL": "POA · 🎭 CARNAVAL"}
+ESPECIAIS = {"GRU-EXEC": "GRU · 💺 EXECUTIVA", "POA-CARNAVAL": "POA · 🎭 CARNAVAL",
+             "GRU-CARNAVAL": "GRU · 🎭 CARNAVAL"}
 
 
 def formatar(a):
@@ -368,7 +377,7 @@ def avaliar_descobertas(cfg, descobertas):
         if not pct or pct < minimo or e["destino"] in COMUNS:
             continue
         ida, volta = para_data(e["departure_at"]), para_data(e["return_at"])
-        if bloqueado(ida, volta, cfg):
+        if bloqueado(ida, volta, cfg) and not e["origem"].endswith("-CARNAVAL"):
             continue
         k = (e["origem"], e["destino"])
         if k not in melhores or e["price"] < melhores[k]["price"]:
@@ -575,9 +584,9 @@ def main():
             for origem in origens_rota:
                 melhor_rota = None
                 brutos = coleta.get((gid, origem, dest), [])
-                carnaval = origem == "POA-CARNAVAL"
+                carnaval = origem.endswith("-CARNAVAL")
                 faixa_r = (cfg.get("carnaval") or {}).get("duracao", [4, 10]) if carnaval else faixa
-                ok = filtrar(brutos, faixa_r, cfg)
+                ok = filtrar(brutos, faixa_r, cfg, carnaval)
                 stats["bilhetes"] += len(ok)
                 melhor_por_mes = {}
                 for b in ok:  # já ordenado por preço
@@ -609,7 +618,8 @@ def main():
                     if origem == "GRU-EXEC":
                         ref_aj = float(ref) * cfg.get("fator_executiva", 4.5)
                     if carnaval:  # feriado: referência mais alta que o normal
-                        ref_aj = (float(ref) + (cfg.get("ajuste_poa", 600) if g.get("ref_origem", "GRU") == "GRU" else 0)) \
+                        ref_aj = (float(ref) + (cfg.get("ajuste_poa", 600) if origem == "POA-CARNAVAL"
+                                                and g.get("ref_origem", "GRU") == "GRU" else 0)) \
                             * (cfg.get("carnaval") or {}).get("fator_preco", 1.3)
                     if not media:
                         media, fonte = ref_aj, "referência inicial"
@@ -629,6 +639,13 @@ def main():
                     if gp and t.get("google_normal") and gp > (item["pct"] or 0):
                         item.update(media=float(t["google_normal"]), fonte="preço normal segundo o Google", pct=gp)
                         passa = passa or gp >= minimo
+                    # teto fixo escolhido para o destino (ex.: Nova York até R$ 3.000 saindo de GRU)
+                    teto = (g.get("teto_destino") or {}).get(dest)
+                    if not passa and teto and origem != "GRU-EXEC":
+                        teto_aj = float(teto) + (cfg.get("ajuste_poa", 600) if origem.startswith("POA") else 0)
+                        if preco <= teto_aj:
+                            candidatos.append({**item, "media": None, "pct": None,
+                                               "fonte": f"até o seu teto de {brl(teto_aj)} para este destino"})
                     if passa:
                         candidatos.append(item)
                     if not melhor_rota or preco < melhor_rota["preco"]:
