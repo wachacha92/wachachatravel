@@ -285,7 +285,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "AMS",
-"price": 5177,
+"price": 5183,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -297,7 +297,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Amsterdã (Países Baixos)",
-"coletado_em": "2026-12-23T11:56+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -393,7 +393,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "ATH",
-"price": 5254,
+"price": 5271,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -405,7 +405,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Atenas (Grécia)",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:13+00:00"
 },
 {
 "origem": "GRU",
@@ -511,7 +511,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "ATL",
-"price": 7126,
+"price": 7141,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
 "transfers": 1,
@@ -523,7 +523,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Atlanta (Estados Unidos)",
-"coletado_em": "2026-12-24T10:23+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA",
@@ -732,6 +732,24 @@
 "tipo": "lista",
 "nome": "Aruba",
 "coletado_em": "2026-12-22T00:41+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "AUA",
+"price": 3234,
+"departure_at": "2027-05-03",
+"return_at": "2027-05-09",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDNqBRIDUE9BcgUSA0FVQRoaEgoyMDI3LTA1LTA5agUSA0FVQXIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Aruba",
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -1081,7 +1099,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "BCN",
-"price": 4284,
+"price": 4298,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-16",
 "transfers": 1,
@@ -1093,7 +1111,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Barcelona (Espanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -1153,7 +1171,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "BER",
-"price": 5094,
+"price": 5153,
 "departure_at": "2027-08-04",
 "return_at": "2027-08-18",
 "transfers": 1,
@@ -1165,7 +1183,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Berlim (Alemanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -1911,7 +1929,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "BRC",
-"price": 2534,
+"price": 2540,
 "departure_at": "2027-05-01",
 "return_at": "2027-05-06",
 "transfers": 1,
@@ -1923,7 +1941,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Bariloche (Argentina)",
-"coletado_em": "2026-12-23T23:13+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -2036,8 +2054,26 @@
 {
 "origem": "GRU",
 "classe": "economica",
+"destino": "BRU",
+"price": 4786,
+"departure_at": "2027-09-23",
+"return_at": "2027-10-05",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjNqBRIDR1JVcgUSA0JSVRoaEgoyMDI3LTEwLTA1agUSA0JSVXIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Bruxelas (Bélgica)",
+"coletado_em": "2026-12-25T23:10+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
 "destino": "BSL",
-"price": 6335,
+"price": 6499,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-11",
 "transfers": 2,
@@ -2049,7 +2085,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Basileia (Suíça)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -2232,6 +2268,24 @@
 "coletado_em": "2026-12-23T10:25+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "BUR",
+"price": 8415,
+"departure_at": "2027-09-02",
+"return_at": "2027-09-14",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDJqBRIDUE9BcgUSA0JVUhoaEgoyMDI3LTA5LTE0agUSA0JVUnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Burbank (Estados Unidos)",
+"coletado_em": "2026-12-25T23:15+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "BWI",
@@ -2271,7 +2325,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "CDG",
-"price": 5366,
+"price": 5381,
 "departure_at": "2027-08-02",
 "return_at": "2027-08-16",
 "transfers": 1,
@@ -2283,7 +2337,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Paris (França)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -2559,7 +2613,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "CMN",
-"price": 5099,
+"price": 5106,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-12",
 "transfers": 0,
@@ -2568,10 +2622,10 @@
 "fonte_dado": "google",
 "google_nivel": "low",
 "google_normal": 6357,
-"google_pct": 0.198,
+"google_pct": 0.197,
 "tipo": "descoberta",
 "nome": "Casablanca (Marrocos)",
-"coletado_em": "2026-12-23T17:41+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "POA",
@@ -2633,7 +2687,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "CPH",
-"price": 6136,
+"price": 6040,
 "departure_at": "2027-08-12",
 "return_at": "2027-08-22",
 "transfers": 1,
@@ -2645,7 +2699,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Copenhague (Dinamarca)",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:13+00:00"
 },
 {
 "origem": "GRU",
@@ -2851,7 +2905,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "CUR",
-"price": 3687,
+"price": 3701,
 "departure_at": "2027-05-01",
 "return_at": "2027-05-07",
 "transfers": 1,
@@ -2863,7 +2917,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Curaçao",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -3370,6 +3424,24 @@
 "coletado_em": "2026-12-19T10:18+00:00"
 },
 {
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "DTW",
+"price": 8699,
+"departure_at": "2027-02-07",
+"return_at": "2027-02-14",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDdqBRIDUE9BcgUSA0RUVxoaEgoyMDI3LTAyLTE0agUSA0RUV3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Detroit (Estados Unidos)",
+"coletado_em": "2026-12-25T23:11+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "DTW",
@@ -3445,7 +3517,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "DUB",
-"price": 5203,
+"price": 5219,
 "departure_at": "2027-08-03",
 "return_at": "2027-08-13",
 "transfers": 1,
@@ -3457,13 +3529,13 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Dublin (Irlanda)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
 "classe": "economica",
 "destino": "DUS",
-"price": 6101,
+"price": 6131,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-11",
 "transfers": 1,
@@ -3475,7 +3547,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Düsseldorf (Alemanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -3499,7 +3571,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "EDI",
-"price": 6098,
+"price": 6112,
 "departure_at": "2027-08-03",
 "return_at": "2027-08-18",
 "transfers": 1,
@@ -3511,7 +3583,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Edimburgo (Reino Unido)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -3558,6 +3630,24 @@
 "fonte_dado": "google",
 "google_nivel": "",
 "coletado_em": "2026-12-23T23:40+00:00"
+},
+{
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "EWR",
+"price": 5053,
+"departure_at": "2027-02-04",
+"return_at": "2027-02-10",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0VXUhoaEgoyMDI3LTAyLTEwagUSA0VXUnIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Nova Iorque (Estados Unidos)",
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "GRU",
@@ -3731,7 +3821,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "FCO",
-"price": 5095,
+"price": 5098,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -3743,7 +3833,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Roma (Itália)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -3880,6 +3970,24 @@
 "tipo": "descoberta",
 "nome": "Frankfurt am Main (Alemanha)",
 "coletado_em": "2026-12-22T11:11+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "FRA",
+"price": 5162,
+"departure_at": "2027-08-01",
+"return_at": "2027-08-17",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDFqBRIDR1JVcgUSA0ZSQRoaEgoyMDI3LTA4LTE3agUSA0ZSQXIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Frankfurt am Main (Alemanha)",
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -4043,7 +4151,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "FTE",
-"price": 2791,
+"price": 2788,
 "departure_at": "2027-05-01",
 "return_at": "2027-05-06",
 "transfers": 1,
@@ -4055,7 +4163,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "El Calafate (Argentina)",
-"coletado_em": "2026-12-21T11:13+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -4143,7 +4251,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "GVA",
-"price": 4999,
+"price": 5015,
 "departure_at": "2027-08-02",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -4155,7 +4263,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Genebra (Suíça)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -4207,7 +4315,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "HAM",
-"price": 6466,
+"price": 6515,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-11",
 "transfers": 1,
@@ -4219,7 +4327,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Hamburgo (Alemanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -4279,7 +4387,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "HAV",
-"price": 3358,
+"price": 3369,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-09",
 "transfers": 1,
@@ -4291,7 +4399,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Havana (Cuba)",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -4420,6 +4528,24 @@
 "coletado_em": "2026-12-24T10:22+00:00"
 },
 {
+"origem": "GRU",
+"classe": "economica",
+"destino": "HEL",
+"price": 5007,
+"departure_at": "2027-08-17",
+"return_at": "2027-08-27",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTdqBRIDR1JVcgUSA0hFTBoaEgoyMDI3LTA4LTI3agUSA0hFTHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Helsinque (Finlândia)",
+"coletado_em": "2026-12-25T23:10+00:00"
+},
+{
 "origem": "GRU-EXEC",
 "classe": "executiva",
 "destino": "HND",
@@ -4498,6 +4624,24 @@
 "coletado_em": "2026-12-22T09:55+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "HND",
+"price": 9332,
+"departure_at": "2027-10-27",
+"return_at": "2027-11-06",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMjdqBRIDUE9BcgUSA0hORBoaEgoyMDI3LTExLTA2agUSA0hORHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Tóquio (Japão)",
+"coletado_em": "2026-12-25T23:11+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "HND",
@@ -4574,6 +4718,24 @@
 "tipo": "descoberta",
 "nome": "Honolulu (Estados Unidos)",
 "coletado_em": "2026-12-23T10:22+00:00"
+},
+{
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "HNL",
+"price": 7224,
+"departure_at": "2027-02-04",
+"return_at": "2027-02-13",
+"transfers": 3,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0hOTBoaEgoyMDI3LTAyLTEzagUSA0hOTHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Honolulu (Estados Unidos)",
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -4777,6 +4939,24 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "IAH",
+"price": 5411,
+"departure_at": "2027-02-05",
+"return_at": "2027-02-10",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDVqBRIDUE9BcgUSA0lBSBoaEgoyMDI3LTAyLTEwagUSA0lBSHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Houston (Estados Unidos)",
+"coletado_em": "2026-12-25T23:11+00:00"
+},
+{
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "IAH",
 "price": 5443,
 "departure_at": "2027-02-07",
 "return_at": "2027-02-14",
@@ -4975,7 +5155,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "IST",
-"price": 5618,
+"price": 5635,
 "departure_at": "2027-08-02",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -4987,7 +5167,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Istambul (Turquia)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -5143,6 +5323,24 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "JFK",
+"price": 4038,
+"departure_at": "2027-09-01",
+"return_at": "2027-09-11",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDFqBRIDUE9BcgUSA0pGSxoaEgoyMDI3LTA5LTExagUSA0pGS3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Nova Iorque (Estados Unidos)",
+"coletado_em": "2026-12-25T23:15+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
+"destino": "JFK",
 "price": 4451,
 "departure_at": "2027-09-09",
 "return_at": "2027-09-19",
@@ -5215,7 +5413,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "JRO",
-"price": 9643,
+"price": 9667,
 "departure_at": "2027-05-03",
 "return_at": "2027-05-13",
 "transfers": 1,
@@ -5227,7 +5425,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Kilimanjaro (Tanzânia)",
-"coletado_em": "2026-12-23T17:41+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "GRU",
@@ -5397,7 +5595,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "KEF",
-"price": 6433,
+"price": 6453,
 "departure_at": "2027-08-09",
 "return_at": "2027-08-22",
 "transfers": 1,
@@ -5409,7 +5607,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Reykjavik (Islândia)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -5585,7 +5783,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "KTM",
-"price": 11628,
+"price": 11667,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-18",
 "transfers": 1,
@@ -5597,16 +5795,16 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Katmandu (Nepal)",
-"coletado_em": "2026-12-24T10:27+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "LAS",
-"price": 6584,
+"price": 5234,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-11",
-"transfers": 3,
+"transfers": 1,
 "airline": "",
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0xBUxoaEgoyMDI3LTAyLTExagUSA0xBU3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
@@ -5615,7 +5813,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Las Vegas (Estados Unidos)",
-"coletado_em": "2026-12-23T10:22+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "GRU",
@@ -5747,15 +5945,19 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "LAX",
-"price": 8006,
+"price": 7024,
 "departure_at": "2027-02-04",
 "return_at": "2027-02-14",
-"transfers": null,
+"transfers": 2,
 "airline": "",
 "link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA0xBWBoaEgoyMDI3LTAyLTE0agUSA0xBWHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
 "fonte_dado": "google",
 "google_nivel": "",
-"coletado_em": "2026-12-22T17:26+00:00"
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Los Angeles (Estados Unidos)",
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -6005,7 +6207,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "LAX",
-"price": 5086,
+"price": 5104,
 "departure_at": "2027-09-01",
 "return_at": "2027-09-12",
 "transfers": 1,
@@ -6017,7 +6219,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Los Angeles (Estados Unidos)",
-"coletado_em": "2026-12-24T10:27+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "GRU-EXEC",
@@ -6127,7 +6329,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "LHR",
-"price": 5179,
+"price": 5161,
 "departure_at": "2027-08-04",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -6139,7 +6341,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Londres (Reino Unido)",
-"coletado_em": "2026-12-20T23:28+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -6163,7 +6365,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "LIS",
-"price": 4332,
+"price": 4389,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-11",
 "transfers": 1,
@@ -6175,7 +6377,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Lisboa (Portugal)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -6289,7 +6491,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "LUX",
-"price": 5288,
+"price": 5306,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-15",
 "transfers": 1,
@@ -6301,7 +6503,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Luxemburgo",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -6325,7 +6527,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "MAD",
-"price": 4326,
+"price": 4335,
 "departure_at": "2027-08-15",
 "return_at": "2027-08-29",
 "transfers": 1,
@@ -6337,13 +6539,13 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Madrid (Espanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
 "classe": "economica",
 "destino": "MAN",
-"price": 5909,
+"price": 5926,
 "departure_at": "2027-09-30",
 "return_at": "2027-10-16",
 "transfers": 1,
@@ -6355,7 +6557,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Manchester (Reino Unido)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -6876,6 +7078,24 @@
 {
 "origem": "POA",
 "classe": "economica",
+"destino": "MCO",
+"price": 3214,
+"departure_at": "2027-09-21",
+"return_at": "2027-10-03",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjFqBRIDUE9BcgUSA01DTxoaEgoyMDI3LTEwLTAzagUSA01DT3IFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Orlando (Estados Unidos)",
+"coletado_em": "2026-12-25T23:15+00:00"
+},
+{
+"origem": "POA",
+"classe": "economica",
 "destino": "MEL",
 "price": 10495,
 "departure_at": "2027-05-04",
@@ -7355,7 +7575,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "MIA",
-"price": 3803,
+"price": 3816,
 "departure_at": "2027-09-14",
 "return_at": "2027-09-28",
 "transfers": 2,
@@ -7367,13 +7587,13 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Miami (Estados Unidos)",
-"coletado_em": "2026-12-24T10:27+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "GRU",
 "classe": "economica",
 "destino": "MLA",
-"price": 5124,
+"price": 5141,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -7385,7 +7605,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Malta",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -7821,7 +8041,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "MUC",
-"price": 5230,
+"price": 5242,
 "departure_at": "2027-08-05",
 "return_at": "2027-08-19",
 "transfers": 1,
@@ -7833,13 +8053,13 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Munique (Alemanha)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
 "classe": "economica",
 "destino": "MXP",
-"price": 4680,
+"price": 4694,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-14",
 "transfers": 1,
@@ -7851,7 +8071,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Milão (Itália)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -8047,7 +8267,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "NCE",
-"price": 5375,
+"price": 5391,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -8059,7 +8279,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Nice (França)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -8479,7 +8699,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "OPO",
-"price": 4524,
+"price": 4525,
 "departure_at": "2027-08-03",
 "return_at": "2027-08-19",
 "transfers": 1,
@@ -8491,7 +8711,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Porto (Portugal)",
-"coletado_em": "2026-12-22T17:12+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -8708,6 +8928,24 @@
 "tipo": "descoberta",
 "nome": "Oslo (Noruega)",
 "coletado_em": "2026-12-24T10:22+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "OSL",
+"price": 6150,
+"departure_at": "2027-08-17",
+"return_at": "2027-08-31",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTdqBRIDR1JVcgUSA09TTBoaEgoyMDI3LTA4LTMxagUSA09TTHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Oslo (Noruega)",
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
@@ -9141,6 +9379,24 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "PPT",
+"price": 10189,
+"departure_at": "2027-05-05",
+"return_at": "2027-05-19",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDVqBRIDR1JVcgUSA1BQVBoaEgoyMDI3LTA1LTE5agUSA1BQVHIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"google_normal": 13712,
+"google_pct": 0.257,
+"tipo": "lista",
+"nome": "Taiti (Polinésia Francesa)",
+"coletado_em": "2026-12-25T23:15+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "PPT",
 "price": 9967,
 "departure_at": "2027-05-06",
 "return_at": "2027-05-21",
@@ -9303,7 +9559,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "PUJ",
-"price": 4134,
+"price": 4149,
 "departure_at": "2027-05-01",
 "return_at": "2027-05-07",
 "transfers": 1,
@@ -9315,7 +9571,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Punta Cana (República Dominicana)",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -9461,7 +9717,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "PUQ",
-"price": 2447,
+"price": 2452,
 "departure_at": "2027-05-05",
 "return_at": "2027-05-11",
 "transfers": 1,
@@ -9473,7 +9729,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Punta Arenas (Chile)",
-"coletado_em": "2026-12-23T23:13+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -9575,7 +9831,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "RDU",
-"price": 5487,
+"price": 5507,
 "departure_at": "2027-02-05",
 "return_at": "2027-02-10",
 "transfers": 1,
@@ -9587,7 +9843,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Raleigh (Estados Unidos)",
-"coletado_em": "2026-12-24T10:23+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -9701,7 +9957,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "SAN",
-"price": 4707,
+"price": 4724,
 "departure_at": "2027-02-05",
 "return_at": "2027-02-12",
 "transfers": 1,
@@ -9713,7 +9969,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "San Diego (Estados Unidos)",
-"coletado_em": "2026-12-24T10:23+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -9953,7 +10209,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "SEA",
-"price": 7763,
+"price": 7435,
 "departure_at": "2027-02-05",
 "return_at": "2027-02-14",
 "transfers": 2,
@@ -9965,7 +10221,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Seattle (Estados Unidos)",
-"coletado_em": "2026-12-20T00:02+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -10153,7 +10409,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "SEZ",
-"price": 8424,
+"price": 8455,
 "departure_at": "2027-05-03",
 "return_at": "2027-05-17",
 "transfers": 1,
@@ -10165,7 +10421,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Ilha de Mahé (Seicheles)",
-"coletado_em": "2026-12-24T10:27+00:00"
+"coletado_em": "2026-12-25T23:12+00:00"
 },
 {
 "origem": "GRU",
@@ -10697,7 +10953,7 @@
 "origem": "POA-CARNAVAL",
 "classe": "economica",
 "destino": "SLC",
-"price": 9478,
+"price": 9037,
 "departure_at": "2027-02-07",
 "return_at": "2027-02-14",
 "transfers": 2,
@@ -10709,7 +10965,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Salt Lake City (Estados Unidos)",
-"coletado_em": "2026-12-23T10:22+00:00"
+"coletado_em": "2026-12-25T23:11+00:00"
 },
 {
 "origem": "GRU",
@@ -10769,7 +11025,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "STO",
-"price": 4865,
+"price": 4895,
 "departure_at": "2027-08-03",
 "return_at": "2027-08-17",
 "transfers": 2,
@@ -10781,7 +11037,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Estocolmo (Suécia)",
-"coletado_em": "2026-12-24T10:25+00:00"
+"coletado_em": "2026-12-25T23:13+00:00"
 },
 {
 "origem": "POA",
@@ -11030,6 +11286,24 @@
 "coletado_em": "2026-12-23T17:40+00:00"
 },
 {
+"origem": "POA",
+"classe": "economica",
+"destino": "SYD",
+"price": 10925,
+"departure_at": "2027-05-19",
+"return_at": "2027-05-30",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMTlqBRIDUE9BcgUSA1NZRBoaEgoyMDI3LTA1LTMwagUSA1NZRHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Sydney (Austrália)",
+"coletado_em": "2026-12-25T23:14+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "SYD",
@@ -11151,7 +11425,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Tiblíssi (Geórgia)",
-"coletado_em": "2026-12-25T17:36+00:00"
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "POA",
@@ -11292,6 +11566,24 @@
 "tipo": "descoberta",
 "nome": "Tampa (Estados Unidos)",
 "coletado_em": "2026-12-25T17:35+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "TUN",
+"price": 7020,
+"departure_at": "2027-05-01",
+"return_at": "2027-05-11",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDFqBRIDR1JVcgUSA1RVThoaEgoyMDI3LTA1LTExagUSA1RVTnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Túnis (Tunísia)",
+"coletado_em": "2026-12-25T23:15+00:00"
 },
 {
 "origem": "POA-CARNAVAL",
@@ -11441,7 +11733,7 @@
 "origem": "POA",
 "classe": "economica",
 "destino": "USH",
-"price": 2801,
+"price": 2807,
 "departure_at": "2027-05-01",
 "return_at": "2027-05-08",
 "transfers": 1,
@@ -11453,7 +11745,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Ushuaia (Argentina)",
-"coletado_em": "2026-12-23T23:13+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -11519,7 +11811,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "VCE",
-"price": 5093,
+"price": 5110,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-16",
 "transfers": 1,
@@ -11531,13 +11823,13 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Veneza (Itália)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
 "classe": "economica",
 "destino": "VIE",
-"price": 5364,
+"price": 5381,
 "departure_at": "2027-08-03",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -11549,7 +11841,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Viena (Áustria)",
-"coletado_em": "2026-12-24T10:22+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "POA",
@@ -11583,7 +11875,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "YEG",
-"price": 4120,
+"price": 4134,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-12",
 "transfers": 2,
@@ -11595,7 +11887,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Edmonton (Canadá)",
-"coletado_em": "2026-12-24T10:26+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "GRU",
@@ -11619,7 +11911,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "YOW",
-"price": 3907,
+"price": 3919,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-12",
 "transfers": 1,
@@ -11631,7 +11923,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Ottawa (Canadá)",
-"coletado_em": "2026-12-24T10:26+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "GRU",
@@ -11702,6 +11994,24 @@
 "coletado_em": "2026-12-22T17:28+00:00"
 },
 {
+"origem": "POA-CARNAVAL",
+"classe": "economica",
+"destino": "YUL",
+"price": 5567,
+"departure_at": "2027-02-04",
+"return_at": "2027-02-10",
+"transfers": 2,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDRqBRIDUE9BcgUSA1lVTBoaEgoyMDI3LTAyLTEwagUSA1lVTHIFEgNQT0FCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "lista",
+"nome": "Montreal (Canadá)",
+"coletado_em": "2026-12-25T23:11+00:00"
+},
+{
 "origem": "POA",
 "classe": "economica",
 "destino": "YUL",
@@ -11755,7 +12065,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "YUL",
-"price": 3433,
+"price": 3436,
 "departure_at": "2027-05-04",
 "return_at": "2027-05-17",
 "transfers": 1,
@@ -11767,7 +12077,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Montreal (Canadá)",
-"coletado_em": "2026-12-22T11:10+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -11845,7 +12155,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "YVR",
-"price": 4058,
+"price": 4072,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-12",
 "transfers": 1,
@@ -11857,7 +12167,7 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Vancouver (Canadá)",
-"coletado_em": "2026-12-24T10:26+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -11999,7 +12309,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "YYC",
-"price": 4120,
+"price": 4134,
 "departure_at": "2027-05-02",
 "return_at": "2027-05-12",
 "transfers": 1,
@@ -12011,7 +12321,25 @@
 "google_pct": null,
 "tipo": "lista",
 "nome": "Calgary (Canadá)",
-"coletado_em": "2026-12-24T10:26+00:00"
+"coletado_em": "2026-12-25T23:14+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "YYJ",
+"price": 5101,
+"departure_at": "2027-05-02",
+"return_at": "2027-05-14",
+"transfers": 3,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDJqBRIDR1JVcgUSA1lZShoaEgoyMDI3LTA1LTE0agUSA1lZSnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Vitória (Canadá)",
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "GRU",
@@ -12102,6 +12430,24 @@
 "tipo": "descoberta",
 "nome": "Toronto (Canadá)",
 "coletado_em": "2026-12-19T12:41+00:00"
+},
+{
+"origem": "GRU",
+"classe": "economica",
+"destino": "YYZ",
+"price": 3218,
+"departure_at": "2027-05-04",
+"return_at": "2027-05-14",
+"transfers": 1,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDR1JVcgUSA1lZWhoaEgoyMDI3LTA1LTE0agUSA1lZWnIFEgNHUlVCAQFIAZgBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "",
+"google_normal": null,
+"google_pct": null,
+"tipo": "descoberta",
+"nome": "Toronto (Canadá)",
+"coletado_em": "2026-12-25T23:14+00:00"
 },
 {
 "origem": "POA",
@@ -12239,7 +12585,7 @@
 "origem": "GRU",
 "classe": "economica",
 "destino": "ZRH",
-"price": 5314,
+"price": 5307,
 "departure_at": "2027-08-01",
 "return_at": "2027-08-17",
 "transfers": 1,
@@ -12251,7 +12597,7 @@
 "google_pct": null,
 "tipo": "descoberta",
 "nome": "Zurique (Suíça)",
-"coletado_em": "2026-12-20T23:28+00:00"
+"coletado_em": "2026-12-25T23:10+00:00"
 },
 {
 "origem": "GRU",
