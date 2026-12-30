@@ -4024,6 +4024,34 @@
 "coletado_em": "2026-12-24T10:27+00:00"
 },
 {
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "MRU",
+"price": 23916,
+"departure_at": "2027-08-02",
+"return_at": "2027-08-18",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDJqBRIDR1JVcgUSA01SVRoaEgoyMDI3LTA4LTE4agUSA01SVXIFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-30T09:26+00:00"
+},
+{
+"origem": "GRU-EXEC",
+"classe": "executiva",
+"destino": "MRU",
+"price": 23968,
+"departure_at": "2027-09-20",
+"return_at": "2027-10-06",
+"transfers": null,
+"airline": "",
+"link": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjBqBRIDR1JVcgUSA01SVRoaEgoyMDI3LTEwLTA2agUSA01SVXIFEgNHUlVCAQFIA5gBAQ==&hl=pt-BR&curr=BRL",
+"fonte_dado": "google",
+"google_nivel": "low",
+"coletado_em": "2026-12-30T09:26+00:00"
+},
+{
 "origem": "GRU",
 "classe": "economica",
 "destino": "MRU",
